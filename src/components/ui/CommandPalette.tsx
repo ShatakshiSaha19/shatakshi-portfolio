@@ -2,6 +2,7 @@
 
 import { Command } from "cmdk";
 import { ArrowRight, CornerDownLeft, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   certifications,
@@ -12,6 +13,7 @@ import {
   sections,
   skillGroups,
 } from "@/data/portfolio";
+import { trips } from "@/data/travels";
 import { scrollToId } from "@/lib/scroll";
 import { paletteOpen, toast, useStore } from "@/lib/store";
 import { toggleTheme } from "./ThemeToggle";
@@ -24,13 +26,19 @@ type Item = {
   run: () => void;
 };
 
+// set by the component so module-level actions can use the App Router
+let navigate: (href: string) => void = (href) => location.assign(href);
+
+/** Scroll to a home-page anchor; from another route, navigate to /#id instead. */
 const go = (id: string, after?: () => void) => () => {
   // let the dialog close and Lenis restart before scrolling
   setTimeout(() => {
+    if (!document.getElementById(id)) return navigate(id === "top" ? "/" : `/#${id}`);
     scrollToId(id);
     after?.();
   }, 60);
 };
+const to = (href: string) => () => navigate(href);
 
 function buildGroups(): { heading: string; items: Item[] }[] {
   const expand = (id: string) => () => window.dispatchEvent(new CustomEvent("expand-project", { detail: id }));
@@ -90,6 +98,25 @@ function buildGroups(): { heading: string; items: Item[] }[] {
       })),
     },
     {
+      heading: "Personal",
+      items: [
+        {
+          value: "personal-beyond-code",
+          label: "Beyond Code: travels",
+          hint: "life/travels.md",
+          keywords: ["travel", "trips", "personal", "photos", "off the clock"],
+          run: to("/beyond-code"),
+        },
+        ...trips.map((t) => ({
+          value: `trip-${t.slug}`,
+          label: `${t.title} · ${t.location}`,
+          hint: `trips/${t.slug}.md`,
+          keywords: ["travel", "trip", t.date],
+          run: to(`/beyond-code/${t.slug}`),
+        })),
+      ],
+    },
+    {
       heading: "Actions",
       items: [
         {
@@ -137,6 +164,10 @@ export function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [groups] = useState(buildGroups);
+  const router = useRouter();
+  useEffect(() => {
+    navigate = (href) => router.push(href);
+  }, [router]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
