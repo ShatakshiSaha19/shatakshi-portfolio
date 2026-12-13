@@ -102,6 +102,18 @@ function buildLayouts(): Record<string, Layout> {
       const cy = (Math.floor(i / cols) % 12) - 6;
       return [cx * 0.55 + 4 + gauss(rr) * 0.04, cy * 0.55 + gauss(rr) * 0.04, cx * -0.12 + gauss(rr) * 0.05];
     }),
+    // a scatter of small "places" joined loosely, like pins on a map
+    travels: clusters(
+      [
+        [1.8, 2.6, -0.6],
+        [4.6, 1.2, 0.2],
+        [6.9, 2.9, -0.4],
+        [3.2, -1.6, 0.4],
+        [6.2, -2.4, -0.2],
+        [8.2, 0.2, 0.3],
+      ],
+      0.32,
+    ),
     contact: make((_, rr) => {
       const a = rr() * Math.PI * 2;
       const rad = 3.6 + gauss(rr) * 0.22;
