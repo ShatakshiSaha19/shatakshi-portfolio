@@ -10,6 +10,8 @@ type Props = { projects: { project: FeaturedProject; shots: { src: string; alt: 
 export function Work({ projects }: Props) {
   return (
     <section id="work" data-section="work" aria-labelledby="work-title" className="px-5 py-24 md:px-10 md:py-36">
+      {/* alias so /#projects (used by "Back to work" links) lands here too */}
+      <span id="projects" data-anchor aria-hidden="true" className="block" />
       <div className="mx-auto max-w-[1400px]">
         <SectionHeader
           id="work-title"
