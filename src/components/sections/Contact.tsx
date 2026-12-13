@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, Copy, FileText, Mail } from "lucide-react";
+import Link from "next/link";
 import { identity } from "@/data/portfolio";
 import { scrollToTop } from "@/lib/scroll";
 import { toast } from "@/lib/store";
@@ -114,6 +115,9 @@ export function Contact() {
             © {new Date().getFullYear()} {identity.name}
           </p>
           <p>7 documents indexed · 0 hallucinations</p>
+          <Link href="/beyond-code" className="hover:text-fg">
+            Off the clock → see where I&rsquo;ve been
+          </Link>
           <button
             type="button"
             onClick={scrollToTop}
