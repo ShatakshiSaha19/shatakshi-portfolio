@@ -20,7 +20,7 @@ export function Certifications({ certs }: { certs: (Certification & { hasImage: 
           similarity="0.90"
           title={
             <>
-              Verified sources<em className="text-muted">.</em>
+              Verified sources<span className="text-accent-text">.</span>
             </>
           }
           aside={<span className="font-mono text-xs">{certs.length} credentials · click to open</span>}

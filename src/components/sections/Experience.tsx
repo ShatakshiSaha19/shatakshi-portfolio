@@ -20,7 +20,7 @@ export function Experience() {
           similarity="0.94"
           title={
             <>
-              The training data<em className="text-muted">.</em>
+              The training data<span className="text-accent-text">.</span>
             </>
           }
           aside={<span className="font-mono text-xs">experience + education · newest first</span>}

@@ -76,7 +76,7 @@ export function Skills() {
           similarity="0.93"
           title={
             <>
-              Nearest neighbours<em className="text-muted">.</em>
+              Nearest neighbours<span className="text-accent-text">.</span>
             </>
           }
           aside={<span className="font-mono text-xs">5 clusters · k-means, roughly</span>}
