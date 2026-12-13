@@ -123,7 +123,9 @@ export function Hero() {
         >
           <span className="block">Shatakshi</span>
           <span className="block pl-[12%] italic text-muted md:pl-[22%]">
-            Saha<span className="not-italic text-accent-text">.</span>
+            <span className="hl">
+            Saha</span>
+            <span className="not-italic text-accent-text">.</span>
           </span>
         </h1>
 

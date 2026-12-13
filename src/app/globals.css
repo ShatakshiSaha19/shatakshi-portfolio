@@ -18,24 +18,27 @@
   --particle: #ede8df;
   --particle-accent: #c6ff3d;
   --grain-opacity: 0.06;
+  --caret: #c6ff3d;
   color-scheme: dark;
 }
 
+/* light = "lab notebook": warm paper, graph-paper grid, ink, lime used as a highlighter */
 [data-theme="light"] {
-  --bg: #f3f0e8;
-  --surface: #ebe7dd;
-  --surface-2: #e2ddd1;
-  --fg: #141418;
-  --muted: #625e57;
-  --line: rgb(20 20 24 / 0.12);
-  --line-strong: rgb(20 20 24 / 0.26);
+  --bg: #eeeadf;
+  --surface: #faf8f2; /* cards sit on the page like loose sheets */
+  --surface-2: #e3ded0;
+  --fg: #16161a;
+  --muted: #5c584f;
+  --line: rgb(22 22 26 / 0.13);
+  --line-strong: rgb(22 22 26 / 0.28);
   --accent: #c6ff3d;
   --accent-ink: #0b0b0f;
-  --accent-text: #4a6600; /* darker lime keeps AA contrast on light */
-  --focus: #3d5400;
-  --particle: #141418;
+  --accent-text: #3f5c00; /* deep olive keeps AA contrast on paper */
+  --focus: #3f5c00;
+  --particle: #16161a;
   --particle-accent: #5f8200;
-  --grain-opacity: 0.08;
+  --grain-opacity: 0.1;
+  --caret: #3f5c00;
   color-scheme: light;
 }
 
@@ -135,6 +138,35 @@ html.lenis body {
   mask-image: radial-gradient(ellipse 90% 80% at 60% 40%, #000 30%, transparent 85%);
 }
 
+[data-theme="light"] .embedding-static {
+  background-image:
+    radial-gradient(ellipse 55% 45% at 80% 15%, rgb(198 255 61 / 0.35), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 8% 90%, rgb(198 255 61 / 0.18), transparent 70%),
+    linear-gradient(rgb(22 22 26 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(22 22 26 / 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  mask-image: radial-gradient(ellipse 100% 90% at 55% 35%, #000 35%, transparent 90%);
+}
+
+/* light: italic emphasis in display headings becomes a lime highlighter stroke */
+[data-theme="light"] :is(h1, h2) :is(em, .hl) {
+  color: var(--fg);
+  background-image: linear-gradient(
+    176deg,
+    transparent 52%,
+    rgb(198 255 61 / 0.85) 52%,
+    rgb(198 255 61 / 0.85) 86%,
+    transparent 86%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.06em;
+}
+/* raised-paper cards */
+[data-theme="light"] .bg-surface {
+  box-shadow: 0 1px 0 rgb(22 22 26 / 0.04), 0 18px 40px -28px rgb(22 22 26 / 0.35);
+}
+
 /* ─────────────────────────── utilities ─────────────────────────── */
 
 .rule {
@@ -153,7 +185,7 @@ html.lenis body {
   display: inline-block;
   width: 0.55em;
   height: 1.05em;
-  background: var(--accent);
+  background: var(--caret);
   vertical-align: -0.15em;
   animation: blink 1.05s steps(1) infinite;
 }
