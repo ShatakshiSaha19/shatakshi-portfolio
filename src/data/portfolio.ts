@@ -1,0 +1,386 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  ALL SITE CONTENT LIVES HERE.
+ *  Edit text in this file only — components read from it.
+ *
+ *  Placeholders are strings wrapped in [SQUARE_BRACKETS].
+ *  Search this file for "[" to find every one of them.
+ *  Any link still set to a placeholder is rendered as a
+ *  disabled "coming soon" item, so nothing on the site breaks.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+export type Link = { label: string; href: string };
+
+export type FeaturedProject = {
+  id: string;
+  index: string;
+  title: string;
+  tagline: string;
+  problem: string;
+  built: string[];
+  stack: string[];
+  live: string;
+  liveNote?: string;
+  repo: string | null; // null => private repo badge
+  screenshots: { src: string; alt: string }[];
+  /** "documind" renders a coded mock chat UI until screenshots exist */
+  mock?: "documind";
+  /** ask the browser frame to show this URL */
+  frameUrl: string;
+  similarity: string;
+};
+
+export type MinorProject = {
+  id: string;
+  title: string;
+  year: string;
+  kind: string;
+  stack: string[];
+  summary: string;
+  details: string[];
+  links: Link[];
+  preview: string; // image path in /public — falls back to a generated tile
+};
+
+export type TimelineItem = {
+  id: string;
+  kind: "education" | "experience";
+  title: string;
+  org: string;
+  place?: string;
+  period: string;
+  meta?: string;
+  points: string[];
+};
+
+export type SkillGroup = { id: string; label: string; skills: string[] };
+
+export type Certification = {
+  id: string;
+  title: string;
+  issuer: string;
+  instructor?: string;
+  date: string;
+  credentialId?: string;
+  verifyUrl?: string;
+  image: string;
+  imageAlt: string;
+};
+
+/* ───────────────────────── identity ───────────────────────── */
+
+export const identity = {
+  name: "Shatakshi Saha",
+  firstName: "Shatakshi",
+  monogram: "SS",
+  role: "Full-stack & AI engineer",
+  tagline: "Full-stack & AI engineer · B.Tech CSE '27 · Kalyani Government Engineering College",
+  email: "shatakshisaha41@gmail.com",
+  resume: "/resume.pdf",
+  siteUrl: "[SITE_URL]", // e.g. https://shatakshi.vercel.app — used for SEO / OG
+  location: "West Bengal, India",
+  socials: {
+    github: "https://github.com/ShatakshiSaha19", // [GITHUB_URL] — pre-filled from username, verify
+    linkedin: "[LINKEDIN_URL]",
+    leetcode: "[LEETCODE_URL]",
+  },
+  photo: "/me.jpg", // [PHOTO] — drop your photo at public/me.jpg (falls back to a monogram tile)
+};
+
+/* ───────────────────────── hero ───────────────────────── */
+
+export const heroQueries: { q: string; a: string; sources: string[] }[] = [
+  {
+    q: "who is shatakshi?",
+    a: "A final-year CSE student at KGEC who ships full-stack products and AI systems end to end — from vector schemas to the last pixel of the UI.",
+    sources: ["about.md", "timeline.md"],
+  },
+  {
+    q: "show me her best work",
+    a: "DocuMind — a production RAG assistant that lets you chat with your PDFs. Gemini + pgvector, streaming answers, role-based auth.",
+    sources: ["projects.md#documind"],
+  },
+  {
+    q: "what can she build?",
+    a: "Next.js and React frontends, Node/Express APIs, Postgres and MongoDB data layers, and LLM features that actually retrieve the right context.",
+    sources: ["skills.vec", "projects.md"],
+  },
+  {
+    q: "is she available?",
+    a: "Yes — open to internships and new-grad roles for 2027. The fastest route is email. Scroll to the end.",
+    sources: ["contact.md"],
+  },
+];
+
+/* ───────────────────────── about ───────────────────────── */
+
+export const about = {
+  bio: [
+    "I'm Shatakshi — I like the part of engineering where an idea has to survive contact with real users. Most of my work sits where full-stack web meets applied AI: retrieval pipelines, streaming interfaces, and the plumbing that makes them feel instant.",
+    "I care about systems that are honest about what they know. That's why my favourite thing I've built is a RAG assistant: it only answers from what it can retrieve.",
+  ],
+  facts: [
+    { key: "cgpa", value: "8.95" },
+    { key: "based_in", value: "West Bengal, India" },
+    { key: "grad", value: "June 2027" },
+    { key: "focus", value: "full-stack · RAG · ML" },
+  ],
+};
+
+export const education: TimelineItem[] = [
+  {
+    id: "kgec",
+    kind: "education",
+    title: "B.Tech, Computer Science & Engineering",
+    org: "Kalyani Government Engineering College",
+    place: "Kalyani, WB",
+    period: "Sept 2023 – June 2027",
+    meta: "CGPA 8.95 (till 6th sem)",
+    points: [],
+  },
+  {
+    id: "rkmvv",
+    kind: "education",
+    title: "Higher Secondary",
+    org: "Ramakrishna Vivekananda Mission Vidyabhawan",
+    place: "Barrackpore",
+    period: "2021 – 2023",
+    meta: "93.6%",
+    points: [],
+  },
+  {
+    id: "nv",
+    kind: "education",
+    title: "Secondary",
+    org: "Nivedita Vidyapith",
+    place: "Barrackpore",
+    period: "2011 – 2021",
+    meta: "90.7%",
+    points: [],
+  },
+];
+
+/* ───────────────────────── featured projects ───────────────────────── */
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    id: "documind",
+    index: "01",
+    title: "DocuMind",
+    tagline: "Chat with your PDFs — a production-ready RAG assistant.",
+    problem:
+      "Long PDFs bury the answer you need. Keyword search misses meaning, and generic chatbots make things up when they don't have the source.",
+    built: [
+      "Upload PDFs and talk to them in real time, using semantic search over vector embeddings.",
+      "Secure document processing, smart retrieval and streaming AI responses.",
+      "Authentication and role-based access control with Clerk.",
+    ],
+    stack: [
+      "Next.js",
+      "Vercel AI SDK",
+      "AI Elements",
+      "Google Gemini",
+      "Neon (Postgres + pgvector)",
+      "Drizzle ORM",
+      "Clerk",
+    ],
+    live: "https://documind-sigma-pearl.vercel.app/",
+    repo: null,
+    // Drop /public/projects/documind-1.png and documind-2.png and list them here
+    // to replace the coded mock UI, e.g. { src: "/projects/documind-1.png", alt: "…" }
+    screenshots: [],
+    mock: "documind",
+    frameUrl: "documind-sigma-pearl.vercel.app",
+    similarity: "0.98",
+  },
+  {
+    id: "interviewiq",
+    index: "02",
+    title: "InterviewIQ.AI",
+    tagline: "Practise interviews with AI — a smart interview platform.",
+    problem:
+      "Interview prep is either a static question bank or an expensive human mock. Neither adapts to how you actually answer.",
+    built: [
+      "Role-based mock interviews with AI-generated questions.",
+      "Smart follow-up questions and adaptive difficulty based on how the candidate answers.",
+      "Real-time performance evaluation and feedback.",
+      "Interview history, so users can review past sessions and track progress.",
+      "User accounts with a credit system; credits are bought through Razorpay.",
+    ],
+    stack: ["React (Vite)", "Node.js", "Express", "MongoDB", "OpenRouter", "Razorpay", "Render"],
+    live: "https://interviewiq-client-49r3.onrender.com",
+    liveNote: "hosted on Render, may take a few seconds to wake up",
+    repo: "https://github.com/ShatakshiSaha19/interviewIQ",
+    // Add interviewiq-2.png (interview screen) and -3.png (evaluation/history) when ready
+    screenshots: [
+      {
+        src: "/projects/interviewiq-1.png",
+        alt: "InterviewIQ.AI landing page — light UI with black and green accents and the headline 'Practice Interviews with AI Intelligence'",
+      },
+    ],
+    frameUrl: "interviewiq-client-49r3.onrender.com",
+    similarity: "0.96",
+  },
+];
+
+/* ───────────────────────── more projects ───────────────────────── */
+
+export const minorProjects: MinorProject[] = [
+  {
+    id: "automl",
+    title: "AutoML Data Explorer",
+    year: "2025",
+    kind: "ML · web app",
+    stack: ["Python", "Streamlit", "Pandas", "Scikit-learn"],
+    summary: "No-code AutoML: drop in a CSV, get a trained model.",
+    details: [
+      "Upload a CSV, then get automatic cleaning, EDA and preprocessing (imputation, scaling).",
+      "Interactive dashboard that trains and compares Logistic Regression, Decision Tree and Random Forest, with real-time predictions and exportable outputs. Deployed on Streamlit Cloud.",
+    ],
+    links: [
+      { label: "Live", href: "[AUTOML_LIVE_URL]" },
+      { label: "Repo", href: "[AUTOML_REPO_URL]" },
+    ],
+    preview: "/projects/automl.png",
+  },
+  {
+    id: "zephyr",
+    title: "Zephyr'26 Website",
+    year: "2026",
+    kind: "frontend lead",
+    stack: ["React", "Tailwind CSS"],
+    summary: "Led the frontend of my college fest's website.",
+    details: [
+      "Led the frontend of the college fest website.",
+      "Deployed and maintained the production site on Vercel + Hostinger, including domain configuration.",
+    ],
+    links: [{ label: "Live", href: "[ZEPHYR_LIVE_URL]" }],
+    preview: "/projects/zephyr.png",
+  },
+  {
+    id: "fraud",
+    title: "Credit Card Fraud Detection",
+    year: "2024",
+    kind: "ML · CodSoft",
+    stack: ["Python", "Scikit-learn", "Pandas"],
+    summary: "Flagging fraudulent transactions in heavily imbalanced data.",
+    details: ["Anomaly detection and supervised learning to flag fraudulent transactions."],
+    links: [{ label: "Repo", href: "[FRAUD_REPO_URL]" }],
+    preview: "/projects/fraud.png",
+  },
+  {
+    id: "spam",
+    title: "Spam SMS Detection",
+    year: "2024",
+    kind: "NLP · CodSoft",
+    stack: ["Python", "Scikit-learn", "TF-IDF"],
+    summary: "Text classification that separates spam from ham.",
+    details: ["Text classification with logistic regression."],
+    links: [{ label: "Repo", href: "[SPAM_REPO_URL]" }],
+    preview: "/projects/spam.png",
+  },
+];
+
+/* ───────────────────────── experience ───────────────────────── */
+
+export const experience: TimelineItem[] = [
+  {
+    id: "codsoft",
+    kind: "experience",
+    title: "ML Trainee",
+    org: "CodSoft",
+    period: "Oct 2024",
+    points: ["Built a credit card fraud detection model and a spam SMS classifier."],
+  },
+  {
+    id: "gssoc",
+    kind: "experience",
+    title: "Open Source Contributor",
+    org: "GirlScript Summer of Code (GSSoC)",
+    period: "Sept 2024",
+    points: ["Contributed to several open-source projects; learned Node.js along the way."],
+  },
+];
+
+/* ───────────────────────── skills ───────────────────────── */
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "languages",
+    label: "Languages",
+    skills: ["Python", "C/C++", "JavaScript", "TypeScript"],
+  },
+  {
+    id: "frontend",
+    label: "Frontend",
+    skills: ["React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    id: "backend",
+    label: "Backend & DB",
+    skills: ["Node.js", "Express", "MongoDB", "Neon (Postgres)", "Drizzle ORM"],
+  },
+  {
+    id: "ai",
+    label: "AI / ML",
+    skills: [
+      "RAG",
+      "Vector Embeddings",
+      "LLM APIs (Gemini, OpenRouter)",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools & Cloud",
+    skills: ["Git", "GitHub", "VS Code", "Clerk", "Vercel", "Render", "Streamlit Cloud"],
+  },
+];
+
+/* ───────────────────────── certifications ───────────────────────── */
+
+export const certifications: Certification[] = [
+  {
+    id: "coursera-supervised-ml",
+    title: "Supervised Machine Learning: Regression and Classification",
+    issuer: "DeepLearning.AI & Stanford University (Coursera)",
+    instructor: "Andrew Ng",
+    date: "Aug 17, 2025",
+    verifyUrl: "https://coursera.org/verify/SAFFPZR8U7G4",
+    image: "/certs/coursera-supervised-ml.png",
+    imageAlt:
+      "Coursera certificate for Supervised Machine Learning: Regression and Classification, awarded to Shatakshi Saha",
+  },
+  {
+    id: "ibm-ai-agent",
+    title: "Applied Artificial Intelligence: Learn, Build and Create an AI Agent (2025–26)",
+    issuer: "IBM SkillsBuild",
+    date: "Dec 23, 2025",
+    credentialId: "PLAN-EC2A0C27B7E2",
+    image: "/certs/ibm-skillsbuild-ai-agent.png",
+    imageAlt:
+      "IBM SkillsBuild certificate for Applied Artificial Intelligence: Learn, Build and Create an AI Agent, awarded to Shatakshi Saha",
+  },
+];
+
+/* ───────────────────────── navigation ───────────────────────── */
+
+export const sections = [
+  { id: "about", label: "About", file: "about.md", similarity: "0.99" },
+  { id: "work", label: "Work", file: "projects.md", similarity: "0.97" },
+  { id: "more", label: "More", file: "archive.md", similarity: "0.91" },
+  { id: "experience", label: "Experience", file: "timeline.md", similarity: "0.94" },
+  { id: "skills", label: "Skills", file: "skills.vec", similarity: "0.93" },
+  { id: "certifications", label: "Certs", file: "credentials.json", similarity: "0.90" },
+  { id: "contact", label: "Contact", file: "contact.md", similarity: "1.00" },
+] as const;
+
+export type SectionId = (typeof sections)[number]["id"];
+
+/* ───────────────────────── helpers ───────────────────────── */
+
+export const isPlaceholder = (v?: string | null) => !v || /^\[.*\]$/.test(v.trim());
