@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─────────────────────────── design tokens ─────────────────────────── */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0f;
+  --surface: #131318;
+  --surface-2: #1a1a20;
+  --fg: #ede8df;
+  --muted: #8f8a81;
+  --line: rgb(237 232 223 / 0.12);
+  --line-strong: rgb(237 232 223 / 0.24);
+  --accent: #c6ff3d; /* electric lime — the one accent */
+  --accent-ink: #0b0b0f; /* text on top of accent fills */
+  --accent-text: #c6ff3d; /* accent used as text/lines */
+  --focus: #c6ff3d;
+  --particle: #ede8df;
+  --particle-accent: #c6ff3d;
+  --grain-opacity: 0.06;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f3f0e8;
+  --surface: #ebe7dd;
+  --surface-2: #e2ddd1;
+  --fg: #141418;
+  --muted: #625e57;
+  --line: rgb(20 20 24 / 0.12);
+  --line-strong: rgb(20 20 24 / 0.26);
+  --accent: #c6ff3d;
+  --accent-ink: #0b0b0f;
+  --accent-text: #4a6600; /* darker lime keeps AA contrast on light */
+  --focus: #3d5400;
+  --particle: #141418;
+  --particle-accent: #5f8200;
+  --grain-opacity: 0.08;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─────────────────────────── base ─────────────────────────── */
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
+/* no body background: the html background sits under the -z-10 embedding layer */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+section[id],
+[data-anchor] {
+  scroll-margin-top: 6rem;
+}
+
+/* visible, consistent focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ─────────────────────────── texture ─────────────────────────── */
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* static on purpose: an animated full-screen layer costs paint time for little gain */
+}
+
+/* static "embedding space" fallback — also sits under the WebGL field */
+.embedding-static {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 78% 18%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 12% 85%, color-mix(in oklab, var(--fg) 5%, transparent), transparent 70%),
+    radial-gradient(color-mix(in oklab, var(--fg) 14%, transparent) 1px, transparent 1.2px);
+  background-size: auto, auto, 30px 30px;
+  mask-image: radial-gradient(ellipse 90% 80% at 60% 40%, #000 30%, transparent 85%);
+}
+
+/* ─────────────────────────── utilities ─────────────────────────── */
+
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--accent);
+  vertical-align: -0.15em;
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* tokens wipe in with clip-path (text keeps full contrast at every frame) */
+.stream-token[data-on="false"] {
+  visibility: hidden;
+}
+.stream-token[data-on="true"] {
+  animation: token-in 0.22s ease-out both;
+}
+@keyframes token-in {
+  from { clip-path: inset(-0.3em 100% -0.3em 0); }
+  to { clip-path: inset(-0.3em -1em -0.3em 0); }
+}
+
+/* custom cursor hides the native one only when active */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor label {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+.menu-in {
+  animation: menu-in 0.3s var(--ease-out-expo);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* native <dialog> */
+dialog {
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(5 5 8 / 0.6);
+  backdrop-filter: blur(6px);
+}
+dialog[open] {
+  animation: dialog-in 0.35s var(--ease-out-expo);
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* cmdk */
+[cmdk-item][data-selected="true"] {
+  background: var(--surface-2);
+}
+[cmdk-item][data-selected="true"] .cmdk-arrow {
+  opacity: 1;
+  color: var(--accent-text);
+}
+[cmdk-group-heading] {
+  padding: 0.75rem 0.75rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─────────────────────────── reduced motion ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .stream-token[data-on="false"] {
+    visibility: visible;
+  }
+  .caret {
+    display: none;
+  }
+  .motion-safe-hide {
+    display: none !important;
+  }
 }
