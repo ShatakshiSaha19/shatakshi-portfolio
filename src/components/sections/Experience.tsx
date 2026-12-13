@@ -1,4 +1,4 @@
-import { education, experience } from "@/data/portfolio";
+import { timeline } from "@/data/portfolio";
 import { SectionHeader } from "../ui/SectionHeader";
 import dynamic from "next/dynamic";
 
@@ -20,13 +20,13 @@ export function Experience() {
           similarity="0.94"
           title={
             <>
-              The training data<span className="text-accent-text">.</span>
+              Commit history<span className="text-accent-text">.</span>
             </>
           }
-          aside={<span className="font-mono text-xs">experience + education · newest first</span>}
+          aside={<span className="font-mono text-xs">git log · newest first</span>}
         />
         <div className="mt-16 md:mt-24">
-          <Timeline items={[...experience, ...education]} />
+          <Timeline items={timeline} />
         </div>
       </div>
     </section>
