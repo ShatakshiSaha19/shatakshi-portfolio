@@ -45,13 +45,17 @@ export type MinorProject = {
 
 export type TimelineItem = {
   id: string;
-  kind: "education" | "experience";
+  kind: "leadership" | "experience" | "education";
   title: string;
   org: string;
   place?: string;
   period: string;
   meta?: string;
   points: string[];
+  /** "YYYY-MM" start date: the timeline is sorted by this, newest first. */
+  start: string;
+  /** Keep the entry in data but leave it off the timeline. */
+  hideFromTimeline?: boolean;
 };
 
 export type SkillGroup = { id: string; label: string; skills: string[] };
@@ -136,6 +140,8 @@ export const education: TimelineItem[] = [
     org: "Kalyani Government Engineering College",
     place: "Kalyani, WB",
     period: "Sept 2023 – June 2027",
+    start: "2023-09",
+    hideFromTimeline: true, // B.Tech already shows in the hero line and About facts
     meta: "CGPA 8.95 (till 6th sem)",
     points: [],
   },
@@ -146,6 +152,7 @@ export const education: TimelineItem[] = [
     org: "Ramakrishna Vivekananda Mission Vidyabhawan",
     place: "Barrackpore",
     period: "2021 – 2023",
+    start: "2021-04",
     meta: "93.6%",
     points: [],
   },
@@ -156,6 +163,7 @@ export const education: TimelineItem[] = [
     org: "Nivedita Vidyapith",
     place: "Barrackpore",
     period: "2011 – 2021",
+    start: "2011-04",
     meta: "90.7%",
     points: [],
   },
@@ -286,11 +294,23 @@ export const minorProjects: MinorProject[] = [
 
 export const experience: TimelineItem[] = [
   {
+    id: "kgec-dev-community",
+    kind: "leadership",
+    title: "Convenor",
+    org: "Developers' Community, KGEC",
+    place: "Kalyani, WB",
+    period: "July 2026 – Present",
+    start: "2026-07",
+    // add 1–2 lines on what you lead/organise, e.g. "Running weekly build sessions for 200+ members."
+    points: [],
+  },
+  {
     id: "codsoft",
     kind: "experience",
     title: "ML Trainee",
     org: "CodSoft",
     period: "Oct 2024",
+    start: "2024-10",
     points: ["Built a credit card fraud detection model and a spam SMS classifier."],
   },
   {
@@ -299,9 +319,15 @@ export const experience: TimelineItem[] = [
     title: "Open Source Contributor",
     org: "GirlScript Summer of Code (GSSoC)",
     period: "Sept 2024",
+    start: "2024-09",
     points: ["Contributed to several open-source projects; learned Node.js along the way."],
   },
 ];
+
+/** Everything on the timeline, newest first by start date. */
+export const timeline: TimelineItem[] = [...experience, ...education]
+  .filter((t) => !t.hideFromTimeline)
+  .sort((a, b) => b.start.localeCompare(a.start));
 
 /* ───────────────────────── skills ───────────────────────── */
 
