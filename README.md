@@ -55,6 +55,23 @@ Featured screenshots rotate as the story steps advance: step 1 shows image 1, st
 
 Append an object to `certifications` in `portfolio.ts` (title, issuer, date, optional `credentialId` / `verifyUrl`, image path). The layout, ⌘K search and modal all update automatically.
 
+## Beyond Code (travel page)
+
+A secondary, personal page at `/beyond-code`, with one page per trip at `/beyond-code/<slug>`. It's linked last in the navbar, from the footer, and from ⌘K under **Personal**.
+
+**Add or fill in a trip**
+
+1. Put your original photos for the trip in any folder. Name the one you want as the cover `cover.jpg` (or anything starting with `cover`).
+2. Resize them into the site:
+   ```bash
+   npm run photos -- "C:\path\to\originals" trip-1
+   ```
+   This writes `public/travels/trip-1/cover.jpg`, `1.jpg`, `2.jpg` … at a max of 1600px on the long side and JPEG quality 80. It also applies EXIF rotation and strips metadata, including **GPS location**. Typical output is 150–400 KB per photo.
+3. In `src/data/travels.ts`, fill in `title`, `location`, `date`, `story` (2–4 lines) and `sortDate` (`"YYYY-MM"`, used to order the timeline strip). Make the `photos` list match the files, with a real `alt` for each; the script prints a ready-to-paste list.
+4. To add a 4th+ trip, copy a block in `travels.ts` and pick a new slug (lowercase, dashes). The page, timeline, sitemap and ⌘K update automatically.
+
+Until a photo exists, the page shows a gradient tile with the place name. Blur previews for real photos are generated at build time.
+
 ## Architecture
 
 ```
