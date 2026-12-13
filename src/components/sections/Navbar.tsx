@@ -166,7 +166,7 @@ export function Navbar() {
                   aria-current={isActive(s) ? (s.href ? "page" : "location") : undefined}
                   className="flex items-baseline justify-between px-3 py-3.5"
                 >
-                  <span className="font-display text-3xl">{s.label === "Certs" ? "Certifications" : s.label}</span>
+                  <span className="font-display text-3xl">{s.label}</span>
                   <span className="font-mono text-[0.65rem] text-muted">
                     0{i + 1} · {s.file}
                   </span>

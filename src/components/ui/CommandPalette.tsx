@@ -49,7 +49,7 @@ function buildGroups(): { heading: string; items: Item[] }[] {
         { value: "section-top", label: "Top / Hero", hint: "index", run: go("top") },
         ...sections.map((s) => ({
           value: `section-${s.id}`,
-          label: s.label === "Certs" ? "Certifications" : s.label === "More" ? "More projects" : s.label,
+          label: s.label === "More" ? "More projects" : s.label,
           hint: s.file,
           keywords: [s.id, s.file],
           run: go(s.id),
