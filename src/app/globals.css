@@ -194,6 +194,22 @@ html.has-cursor textarea {
   to { opacity: 1; transform: none; }
 }
 
+/* travel: scroll-reveal stagger + memory-card glow */
+.reveal {
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.memory-card:hover,
+.memory-card:focus-visible {
+  border-color: var(--accent-text);
+  box-shadow:
+    0 0 0 1px var(--accent-text),
+    0 24px 60px -24px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
 /* native <dialog> */
 dialog {
   color: inherit;
@@ -243,6 +259,10 @@ dialog[open] {
   }
   .caret {
     display: none;
+  }
+  .reveal[data-shown="false"] {
+    opacity: 1;
+    transform: none;
   }
   .motion-safe-hide {
     display: none !important;
