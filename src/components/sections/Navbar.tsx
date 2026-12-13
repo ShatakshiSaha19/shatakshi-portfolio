@@ -1,13 +1,21 @@
 "use client";
 
 import { Menu, Search, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { identity, sections } from "@/data/portfolio";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 import { activeSection, paletteOpen, useStore } from "@/lib/store";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
-const NAV = sections.filter((s) => s.id !== "more");
+type NavItem = { id: string; label: string; file: string; href?: string };
+
+// Home sections first; "Beyond Code" is a separate route and always comes last.
+const NAV: NavItem[] = [
+  ...sections.filter((s) => s.id !== "more").map((s) => ({ id: s.id, label: s.label, file: s.file })),
+  { id: "beyond-code", label: "Beyond Code", file: "life/travels.md", href: "/beyond-code" },
+];
 
 export function Navbar() {
   const [hidden, setHidden] = useState(false);
@@ -15,6 +23,8 @@ export function Navbar() {
   const [isMac, setIsMac] = useState(true);
   const active = useStore(activeSection, "hero");
   const navRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
@@ -38,11 +48,18 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menu]);
 
-  const nav = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
+  /** Section links scroll in place on the home page and navigate to /#id elsewhere. */
+  const hrefFor = (s: NavItem) => s.href ?? (isHome ? `#${s.id}` : `/#${s.id}`);
+  const onNav = (s: NavItem) => (e: React.MouseEvent) => {
     setMenu(false);
-    scrollToId(id);
+    if (s.href || !isHome) return;
+    e.preventDefault();
+    scrollToId(s.id);
   };
+  const isActive = (s: NavItem) =>
+    s.href
+      ? pathname.startsWith(s.href)
+      : isHome && (active === s.id || (s.id === "work" && active === "more"));
 
   return (
     <header
@@ -56,11 +73,12 @@ export function Navbar() {
         aria-label="Primary"
         className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-2 rounded-full border border-line bg-bg/70 py-2 pl-2 pr-2 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55"
       >
-        <a
-          href="#top"
+        <Link
+          href="/"
           onClick={(e) => {
-            e.preventDefault();
             setMenu(false);
+            if (!isHome) return;
+            e.preventDefault();
             scrollToTop();
           }}
           className="flex h-10 items-center gap-2.5 rounded-full pl-1 pr-3"
@@ -70,23 +88,23 @@ export function Navbar() {
             {identity.monogram}
           </span>
           <span className="hidden font-mono text-xs text-muted xl:inline">shatakshi.kb</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-0.5 lg:flex">
           {NAV.map((s) => {
-            const isActive = active === s.id || (s.id === "work" && active === "more");
+            const on = isActive(s);
             return (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  onClick={nav(s.id)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`relative block rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${
-                    isActive ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"
+              <li key={s.id} className={s.href ? "ml-1 border-l border-line pl-1" : ""}>
+                <Link
+                  href={hrefFor(s)}
+                  onClick={onNav(s)}
+                  aria-current={on ? (s.href ? "page" : "location") : undefined}
+                  className={`relative block whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors duration-300 xl:px-3.5 ${
+                    on ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
                   {s.label}
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -142,12 +160,17 @@ export function Navbar() {
           <ul>
             {NAV.map((s, i) => (
               <li key={s.id} className="border-b border-line last:border-none">
-                <a href={`#${s.id}`} onClick={nav(s.id)} className="flex items-baseline justify-between px-3 py-3.5">
+                <Link
+                  href={hrefFor(s)}
+                  onClick={onNav(s)}
+                  aria-current={isActive(s) ? (s.href ? "page" : "location") : undefined}
+                  className="flex items-baseline justify-between px-3 py-3.5"
+                >
                   <span className="font-display text-3xl">{s.label === "Certs" ? "Certifications" : s.label}</span>
                   <span className="font-mono text-[0.65rem] text-muted">
                     0{i + 1} · {s.file}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
