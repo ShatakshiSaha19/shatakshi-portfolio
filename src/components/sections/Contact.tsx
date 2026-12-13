@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Copy, FileText, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Copy, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 import { identity } from "@/data/portfolio";
 import { scrollToTop } from "@/lib/scroll";
@@ -17,6 +17,10 @@ const socials = [
 ];
 
 export function Contact() {
+  const subject = encodeURIComponent("Hello from your portfolio");
+  const mailto = `mailto:${identity.email}?subject=${subject}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(identity.email)}&su=${subject}`;
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(identity.email);
@@ -56,25 +60,38 @@ export function Contact() {
               text="> shortest retrieval path: one email."
               speed={26}
             />
-            <button
-              type="button"
-              onClick={copy}
-              className="group flex max-w-full items-center gap-4 text-left"
-              aria-label={`Copy email address ${identity.email} to clipboard`}
-            >
-              <span className="break-all font-display text-[clamp(1.7rem,5.4vw,4.75rem)] leading-none tracking-[-0.02em] underline decoration-line-strong decoration-1 underline-offset-[0.18em] transition-colors group-hover:decoration-accent-text">
+            <div className="flex max-w-full items-center gap-4">
+              {/* the address itself opens a new email */}
+              <a
+                href={mailto}
+                className="break-all font-display text-[clamp(1.7rem,5.4vw,4.75rem)] leading-none tracking-[-0.02em] underline decoration-line-strong decoration-1 underline-offset-[0.18em] transition-colors hover:decoration-accent-text"
+                aria-label={`Email ${identity.email}`}
+              >
                 {identity.email}
-              </span>
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink md:size-14">
+              </a>
+              <button
+                type="button"
+                onClick={copy}
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink md:size-14"
+                aria-label={`Copy email address ${identity.email} to clipboard`}
+                title="Copy email"
+              >
                 <Copy size={18} aria-hidden="true" />
-              </span>
-            </button>
-            <a
-              href={`mailto:${identity.email}`}
-              className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-fg"
-            >
-              <Mail size={13} aria-hidden="true" /> or open your mail app
-            </a>
+              </button>
+            </div>
+            {/* mailto does nothing on machines without a default mail app, so offer web Gmail too */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
+              <a href={mailto} className="inline-flex items-center gap-2 hover:text-fg">
+                <Mail size={13} aria-hidden="true" /> open mail app
+              </a>
+              <a href={gmail} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-fg">
+                <ArrowUpRight size={13} aria-hidden="true" /> compose in Gmail
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <button type="button" onClick={copy} className="inline-flex items-center gap-2 hover:text-fg">
+                <Copy size={13} aria-hidden="true" /> copy address
+              </button>
+            </div>
           </div>
 
           <ul
