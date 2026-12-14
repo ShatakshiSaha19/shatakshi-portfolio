@@ -88,7 +88,7 @@ function buildGroups(): { heading: string; items: Item[] }[] {
       ),
     },
     {
-      heading: "Certifications",
+      heading: "Certificates & Certifications",
       items: certifications.map((c) => ({
         value: `cert-${c.id}`,
         label: c.title,

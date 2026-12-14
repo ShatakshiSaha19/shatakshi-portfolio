@@ -401,7 +401,7 @@ export const sections = [
   { id: "more", label: "More", file: "archive.md", similarity: "0.91" },
   { id: "experience", label: "Experience", file: "timeline.md", similarity: "0.94" },
   { id: "skills", label: "Skills", file: "skills.vec", similarity: "0.93" },
-  { id: "certifications", label: "Certificates", file: "credentials.json", similarity: "0.90" },
+  { id: "certifications", label: "Certificates & Certifications", file: "credentials.json", similarity: "0.90" },
   { id: "contact", label: "Contact", file: "contact.md", similarity: "1.00" },
 ] as const;
 
