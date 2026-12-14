@@ -236,23 +236,6 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const minorProjects: MinorProject[] = [
   {
-    id: "automl",
-    title: "AutoML Data Explorer",
-    year: "2025",
-    kind: "ML · web app",
-    stack: ["Python", "Streamlit", "Pandas", "Scikit-learn"],
-    summary: "No-code AutoML: drop in a CSV, get a trained model.",
-    details: [
-      "Upload a CSV, then get automatic cleaning, EDA and preprocessing (imputation, scaling).",
-      "Interactive dashboard that trains and compares Logistic Regression, Decision Tree and Random Forest, with real-time predictions and exportable outputs. Deployed on Streamlit Cloud.",
-    ],
-    links: [
-      { label: "Live", href: "[AUTOML_LIVE_URL]" },
-      { label: "Repo", href: "[AUTOML_REPO_URL]" },
-    ],
-    preview: "/projects/automl.png",
-  },
-  {
     id: "zephyr",
     title: "Zephyr'26 Website",
     year: "2026",
@@ -287,6 +270,23 @@ export const minorProjects: MinorProject[] = [
     details: ["Text classification with logistic regression."],
     links: [{ label: "Repo", href: "[SPAM_REPO_URL]" }],
     preview: "/projects/spam.png",
+  },
+  {
+    id: "automl",
+    title: "AutoML Data Explorer",
+    year: "2025",
+    kind: "ML · web app",
+    stack: ["Python", "Streamlit", "Pandas", "Scikit-learn"],
+    summary: "No-code AutoML: drop in a CSV, get a trained model.",
+    details: [
+      "Upload a CSV, then get automatic cleaning, EDA and preprocessing (imputation, scaling).",
+      "Interactive dashboard that trains and compares Logistic Regression, Decision Tree and Random Forest, with real-time predictions and exportable outputs. Deployed on Streamlit Cloud.",
+    ],
+    links: [
+      { label: "Live", href: "[AUTOML_LIVE_URL]" },
+      { label: "Repo", href: "[AUTOML_REPO_URL]" },
+    ],
+    preview: "/projects/automl.png",
   },
 ];
 
