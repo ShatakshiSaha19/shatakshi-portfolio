@@ -268,7 +268,7 @@ export const minorProjects: MinorProject[] = [
     stack: ["Python", "Scikit-learn", "TF-IDF"],
     summary: "Text classification that separates spam from ham.",
     details: ["Text classification with logistic regression."],
-    links: [{ label: "Repo", href: "[SPAM_REPO_URL]" }],
+    links: [{ label: "Repo", href: "https://github.com/ShatakshiSaha19/CODSOFT/blob/main/Spam_SMS_Detection.ipynb" }],
     preview: "/projects/spam.png",
   },
   {
