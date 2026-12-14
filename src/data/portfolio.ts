@@ -283,7 +283,7 @@ export const minorProjects: MinorProject[] = [
       "Interactive dashboard that trains and compares Logistic Regression, Decision Tree and Random Forest, with real-time predictions and exportable outputs. Deployed on Streamlit Cloud.",
     ],
     links: [
-      { label: "Live", href: "[AUTOML_LIVE_URL]" },
+      { label: "Live", href: "https://automl-data-explorer-n4cyw2hmtjcgkzho6xalgs.streamlit.app/" },
       { label: "Repo", href: "[AUTOML_REPO_URL]" },
     ],
     preview: "/projects/automl.png",

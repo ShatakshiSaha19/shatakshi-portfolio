@@ -21,7 +21,6 @@ A value written as `"[SOMETHING]"` is a placeholder. Any link still set to a pla
 |---|---|---|
 | `[SITE_URL]` | `identity.siteUrl` | Your final URL, e.g. `https://shatakshi.vercel.app`. Used by metadata, the OG image, the sitemap and robots. On Vercel it falls back to the production domain automatically. |
 | `[GITHUB_URL]` | `identity.socials.github` | **Pre-filled** as `https://github.com/ShatakshiSaha19`. Verify it. |
-| `[AUTOML_LIVE_URL]` | `minorProjects → automl` | Streamlit Cloud URL |
 | `[AUTOML_REPO_URL]` | `minorProjects → automl` | |
 | `[FRAUD_REPO_URL]` | `minorProjects → fraud` | |
 | `[SPAM_REPO_URL]` | `minorProjects → spam` | |
