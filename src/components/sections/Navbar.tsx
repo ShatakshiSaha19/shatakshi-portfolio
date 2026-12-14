@@ -71,7 +71,7 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-2 rounded-full border border-line bg-bg/70 py-2 pl-2 pr-2 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55"
+        className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-2 rounded-full border border-line bg-bg/70 py-2 pl-2 pr-2 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55"
       >
         <Link
           href="/"
@@ -87,7 +87,7 @@ export function Navbar() {
           <span className="flex size-10 items-center justify-center rounded-full bg-fg font-display text-lg italic leading-none text-bg">
             {identity.monogram}
           </span>
-          <span className="hidden font-mono text-xs text-muted xl:inline">shatakshi.kb</span>
+          <span className="hidden font-mono text-xs text-muted xl:inline">shatakshi</span>
         </Link>
 
         <ul className="hidden items-center gap-0.5 lg:flex">
@@ -119,8 +119,8 @@ export function Navbar() {
             aria-keyshortcuts="Meta+K Control+K"
           >
             <Search size={14} aria-hidden="true" />
-            <span className="hidden md:inline">query</span>
-            <kbd className="rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] text-fg">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+            <span className="hidden md:inline lg:hidden xl:inline">query</span>
+            <kbd className="whitespace-nowrap rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] text-fg">{isMac ? "⌘K" : "Ctrl K"}</kbd>
           </button>
           <button
             type="button"
