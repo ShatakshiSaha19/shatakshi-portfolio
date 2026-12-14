@@ -257,7 +257,7 @@ export const minorProjects: MinorProject[] = [
     stack: ["Python", "Scikit-learn", "Pandas"],
     summary: "Flagging fraudulent transactions in heavily imbalanced data.",
     details: ["Anomaly detection and supervised learning to flag fraudulent transactions."],
-    links: [{ label: "Repo", href: "[FRAUD_REPO_URL]" }],
+    links: [{ label: "Repo", href: "https://github.com/ShatakshiSaha19/CODSOFT/blob/main/CreditCardFraudDetection.ipynb" }],
     preview: "/projects/fraud.png",
   },
   {
