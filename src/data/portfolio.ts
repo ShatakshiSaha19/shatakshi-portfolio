@@ -89,7 +89,7 @@ export const identity = {
     linkedin: "[LINKEDIN_URL]",
     leetcode: "[LEETCODE_URL]",
   },
-  photo: "/me.jpg", // [PHOTO] — drop your photo at public/me.jpg (falls back to a monogram tile)
+  photo: "/me.jpg", // 1200×1500 portrait; replace public/me.jpg to change it
 };
 
 /* ───────────────────────── hero ───────────────────────── */

@@ -28,7 +28,6 @@ A value written as `"[SOMETHING]"` is a placeholder. Any link still set to a pla
 | `[ZEPHYR_LIVE_URL]` | `minorProjects → zephyr` | |
 | `[FRAUD_REPO_URL]` | `minorProjects → fraud` | |
 | `[SPAM_REPO_URL]` | `minorProjects → spam` | |
-| `[PHOTO]` | `identity.photo` | Just drop the file in (see below) |
 
 ### Images (drop them in; the site picks them up on the next build)
 
