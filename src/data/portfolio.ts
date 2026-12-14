@@ -284,7 +284,7 @@ export const minorProjects: MinorProject[] = [
     ],
     links: [
       { label: "Live", href: "https://automl-data-explorer-n4cyw2hmtjcgkzho6xalgs.streamlit.app/" },
-      { label: "Repo", href: "[AUTOML_REPO_URL]" },
+      { label: "Repo", href: "https://github.com/ShatakshiSaha19/automl-data-explorer" },
     ],
     preview: "/projects/automl.png",
   },
