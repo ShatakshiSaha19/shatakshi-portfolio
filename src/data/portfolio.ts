@@ -86,7 +86,7 @@ export const identity = {
   location: "West Bengal, India",
   socials: {
     github: "https://github.com/ShatakshiSaha19", // [GITHUB_URL] — pre-filled from username, verify
-    linkedin: "[LINKEDIN_URL]",
+    linkedin: "https://www.linkedin.com/in/shatakshisaha",
     leetcode: "[LEETCODE_URL]",
   },
   photo: "/me.jpg", // 1200×1500 portrait; replace public/me.jpg to change it
