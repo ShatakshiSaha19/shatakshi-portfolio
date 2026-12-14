@@ -23,7 +23,6 @@ A value written as `"[SOMETHING]"` is a placeholder. Any link still set to a pla
 | `[GITHUB_URL]` | `identity.socials.github` | **Pre-filled** as `https://github.com/ShatakshiSaha19`. Verify it. |
 | `[AUTOML_LIVE_URL]` | `minorProjects → automl` | Streamlit Cloud URL |
 | `[AUTOML_REPO_URL]` | `minorProjects → automl` | |
-| `[ZEPHYR_LIVE_URL]` | `minorProjects → zephyr` | |
 | `[FRAUD_REPO_URL]` | `minorProjects → fraud` | |
 | `[SPAM_REPO_URL]` | `minorProjects → spam` | |
 

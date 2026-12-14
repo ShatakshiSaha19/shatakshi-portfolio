@@ -246,7 +246,7 @@ export const minorProjects: MinorProject[] = [
       "Led the frontend of the college fest website.",
       "Deployed and maintained the production site on Vercel + Hostinger, including domain configuration.",
     ],
-    links: [{ label: "Live", href: "[ZEPHYR_LIVE_URL]" }],
+    links: [{ label: "Live", href: "https://zephyr26.com/" }],
     preview: "/projects/zephyr.png",
   },
   {
