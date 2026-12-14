@@ -29,7 +29,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
                   fill
                   quality={90}
                   sizes="(min-width: 1024px) 22vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover grayscale-[0.3] transition-[filter] duration-700 hover:grayscale-0"
+                  className="object-cover"
                 />
               ) : (
                 <div
