@@ -35,46 +35,48 @@ export type Trip = {
   sortDate?: string;
 };
 
-const photos = (slug: string, n: number): TripPhoto[] =>
-  Array.from({ length: n }, (_, i) => ({
-    src: `/travels/${slug}/${i + 1}.jpg`,
-    alt: `[ALT_TEXT — describe photo ${i + 1}]`,
-    caption: `[CAPTION ${i + 1} — optional]`,
-  }));
-
 export const trips: Trip[] = [
   {
-    slug: "trip-1",
-    title: "[TRIP_1_NAME]",
-    location: "[PLACE]",
-    date: "[MONTH YEAR]",
+    slug: "meghalaya-2025",
+    title: "Meghalaya",
+    location: "Meghalaya, India",
+    date: "July 2025",
     story:
-      "[STORY — 2 to 4 lines. Who you went with, one moment you still think about, and what the place felt like.]",
-    cover: "/travels/trip-1/cover.jpg",
-    photos: photos("trip-1", 4),
-    sortDate: "[YYYY-MM]",
-  },
-  {
-    slug: "trip-2",
-    title: "[TRIP_2_NAME]",
-    location: "[PLACE]",
-    date: "[MONTH YEAR]",
-    story:
-      "[STORY — 2 to 4 lines. Who you went with, one moment you still think about, and what the place felt like.]",
-    cover: "/travels/trip-2/cover.jpg",
-    photos: photos("trip-2", 4),
-    sortDate: "[YYYY-MM]",
-  },
-  {
-    slug: "trip-3",
-    title: "[TRIP_3_NAME]",
-    location: "[PLACE]",
-    date: "[MONTH YEAR]",
-    story:
-      "[STORY — 2 to 4 lines. Who you went with, one moment you still think about, and what the place felt like.]",
-    cover: "/travels/trip-3/cover.jpg",
-    photos: photos("trip-3", 4),
-    sortDate: "[YYYY-MM]",
+      "A college trip to Meghalaya in the middle of the monsoon. Waterfalls at full force, living root bridges, and clouds low enough to reach out and touch.",
+    cover: "/travels/meghalaya-2025/cover.jpg",
+    photos: [
+      {
+        src: "/travels/meghalaya-2025/1.jpg",
+        alt: "Shatakshi sitting on rocks by a pool, looking up at a tall waterfall in the mist",
+        caption: "Sitting by the falls",
+      },
+      {
+        src: "/travels/meghalaya-2025/2.jpg",
+        alt: "Shatakshi standing on a living root bridge surrounded by dense green forest",
+        caption: "Walking across a living root bridge",
+      },
+      {
+        src: "/travels/meghalaya-2025/3.jpg",
+        alt: "View from stone steps over forested mountains under dark monsoon clouds, with a can in hand",
+        caption: "A break on the way down",
+      },
+      {
+        src: "/travels/meghalaya-2025/4.jpg",
+        alt: "An outstretched hand against a valley half-hidden under low clouds",
+        caption: "Clouds rolling over the valley",
+      },
+      {
+        src: "/travels/meghalaya-2025/5.jpg",
+        alt: "A waterfall dropping off a green cliff under a cloudy sky",
+        caption: "The falls from the viewpoint",
+      },
+      {
+        src: "/travels/meghalaya-2025/6.jpg",
+        alt: "A hand next to a large cluster of pale blue hydrangea flowers",
+        caption: "Hydrangeas along the road",
+      },
+    ],
+    sortDate: "2025-07",
   },
 ];
 
