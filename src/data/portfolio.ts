@@ -354,7 +354,10 @@ export const experience: TimelineItem[] = [
     org: "CodSoft",
     period: "Oct 2024",
     start: "2024-10",
-    points: ["Built a credit card fraud detection model and a spam SMS classifier."],
+    points: [
+      "Spam SMS detection: Naive Bayes classifier on 5,572 messages, 98.6% accuracy.",
+      "Credit card fraud detection: EDA and preprocessing on 15,600+ transactions (0.4% fraud), then a Logistic Regression classifier.",
+    ],
   },
   {
     id: "gssoc",
