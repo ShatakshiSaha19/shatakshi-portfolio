@@ -15,10 +15,10 @@ export function MoreProjects({ rows }: { rows: (MinorProject & { hasPreview: boo
           similarity="0.91"
           title={
             <>
-              Also in the index<span className="text-accent-text">.</span>
+              More projects<span className="text-accent-text">.</span>
             </>
           }
-          aside={<span className="font-mono text-xs">hover to preview · click to expand</span>}
+          aside={<span className="font-mono text-xs">click a project for details</span>}
         />
         <div className="mt-14 md:mt-20">
           <HoverPreviewList rows={rows} />

@@ -20,10 +20,10 @@ export function Experience() {
           similarity="0.94"
           title={
             <>
-              Commit history<span className="text-accent-text">.</span>
+              Experience<span className="text-accent-text">.</span>
             </>
           }
-          aside={<span className="font-mono text-xs">git log · newest first</span>}
+          aside={<span className="font-mono text-xs">newest first</span>}
         />
         <div className="mt-16 md:mt-24">
           <Timeline items={timeline} />

@@ -111,7 +111,7 @@ export function CertCard({ c, hasImage, className = "" }: { c: Certification; ha
           {c.instructor && <p className="mt-2 text-sm text-muted">Taught by {c.instructor}</p>}
           <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6">
             <dl className="font-mono text-[0.68rem]">
-              <dt className="text-muted">credential_id</dt>
+              <dt className="text-muted">Credential ID</dt>
               <dd className="text-fg">{c.credentialId ?? (c.verifyUrl ? c.verifyUrl.split("/").pop() : "—")}</dd>
             </dl>
             <div className="flex flex-wrap gap-2">

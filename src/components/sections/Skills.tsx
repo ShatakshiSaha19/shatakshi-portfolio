@@ -76,10 +76,9 @@ export function Skills() {
           similarity="0.93"
           title={
             <>
-              Nearest neighbours<span className="text-accent-text">.</span>
+              Skills<span className="text-accent-text">.</span>
             </>
           }
-          aside={<span className="font-mono text-xs">5 clusters · k-means, roughly</span>}
         />
 
         <div ref={ref} className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-24 md:gap-y-20">
@@ -88,7 +87,7 @@ export function Skills() {
               <h3 className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
                 <span className="font-display text-3xl md:text-4xl">{g.label}</span>
                 <span className="font-mono text-[0.65rem] text-muted">
-                  cluster_0{gi + 1} · n={g.skills.length}
+                  {g.skills.length} skills
                 </span>
               </h3>
               <ul className="flex flex-wrap gap-2">

@@ -20,10 +20,10 @@ export function Certifications({ certs }: { certs: (Certification & { hasImage: 
           similarity="0.90"
           title={
             <>
-              Verified sources<span className="text-accent-text">.</span>
+              Certificates<span className="text-accent-text">.</span>
             </>
           }
-          aside={<span className="font-mono text-xs">{certs.length} credentials · click to open</span>}
+          aside={<span className="font-mono text-xs">click a certificate to enlarge</span>}
         />
         <ul className="mt-16 grid grid-cols-1 gap-6 md:mt-24 md:grid-cols-2 lg:grid-cols-12">
           {certs.map(({ hasImage, ...c }, i) => (
