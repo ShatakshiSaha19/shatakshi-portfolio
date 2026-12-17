@@ -51,7 +51,10 @@ export default async function TripPage({ params }: Params) {
           </div>
           <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.03em]">{trip.title}</h1>
 
-          <div className="relative mt-10 aspect-[4/3] max-w-[960px] overflow-hidden rounded-2xl border border-line bg-surface">
+          <div
+            className="relative mt-10 max-w-[960px] overflow-hidden rounded-2xl border border-line bg-surface"
+            style={{ aspectRatio: trip.coverImage.width && trip.coverImage.height ? trip.coverImage.width / trip.coverImage.height : 4 / 3 }}
+          >
             <TripVisual
               image={trip.coverImage}
               alt={`Cover photo: ${trip.title}, ${trip.location}`}
