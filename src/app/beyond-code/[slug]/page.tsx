@@ -32,8 +32,10 @@ export default async function TripPage({ params }: Params) {
   // gallery images are only resolved (and shipped) on the trip's own page
   const trip = await resolveTrip(base, true);
   const i = trips.findIndex((t) => t.slug === trip.slug);
-  const prev = trips[(i - 1 + trips.length) % trips.length];
-  const next = trips[(i + 1) % trips.length];
+  // no wrap-around: the first trip only links forward, the last only back
+  const links: [string, (typeof trips)[number]][] = [];
+  if (trips[i - 1]) links.push(["previous trip", trips[i - 1]]);
+  if (trips[i + 1]) links.push(["next trip", trips[i + 1]]);
 
   return (
     <>
@@ -91,16 +93,21 @@ export default async function TripPage({ params }: Params) {
             <Gallery photos={trip.photos} tripTitle={trip.title} seed={trip.slug} />
           </section>
 
-          {trips.length > 1 && (
-          <nav aria-label="More trips" className="mt-24 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-            {[
-              ["previous trip", prev],
-              ["next trip", next],
-            ].map(([label, t]) => {
-              const trip = t as (typeof trips)[number];
+          {links.length > 0 && (
+          <nav
+            aria-label="More trips"
+            className={`mt-24 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line ${links.length > 1 ? "sm:grid-cols-2" : ""}`}
+          >
+            {links.map(([label, trip]) => {
               return (
-                <Link key={label as string} href={`/beyond-code/${trip.slug}`} className="group bg-bg p-6 transition-colors hover:bg-surface md:p-8">
-                  <span className="font-mono text-[0.68rem] text-muted">{label as string}</span>
+                <Link
+                  key={label}
+                  href={`/beyond-code/${trip.slug}`}
+                  className={`group bg-bg p-6 transition-colors hover:bg-surface md:p-8 ${label === "next trip" ? "text-right" : ""}`}
+                >
+                  <span className="font-mono text-[0.68rem] text-muted">
+                    {label === "next trip" ? `${label} →` : `← ${label}`}
+                  </span>
                   <span className="mt-2 block font-display text-3xl group-hover:text-accent-text">{trip.title}</span>
                   <span className="mt-1 block text-sm text-muted">
                     {trip.location} · {trip.date}
