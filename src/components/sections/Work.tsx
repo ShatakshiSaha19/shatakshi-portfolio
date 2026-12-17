@@ -20,10 +20,10 @@ export function Work({ projects }: Props) {
           similarity="0.97"
           title={
             <>
-              Selected work, <em className="text-muted">ranked by relevance.</em>
+              Selected <em className="text-muted">projects.</em>
             </>
           }
-          aside={<span className="font-mono text-xs">top_k = 2 · sorted by score</span>}
+          aside={<span className="font-mono text-xs">2 featured projects</span>}
         />
         <div className="mt-20 space-y-32 md:mt-28 md:space-y-48">
           {projects.map(({ project, shots }, i) => (
