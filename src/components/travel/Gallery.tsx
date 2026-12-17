@@ -45,12 +45,12 @@ export function Gallery({ photos, tripTitle, seed }: Props) {
     <>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${tripTitle} photos`}>
         {photos.map((p, i) => (
-          <li key={p.src} className={i === 0 && count > 2 ? "sm:col-span-2 lg:col-span-2 lg:row-span-2" : ""}>
+          <li key={p.src}>
             <button
               type="button"
               onClick={() => openAt(i)}
               data-cursor="view"
-              className="group relative block aspect-[4/3] h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
+              className="group relative block aspect-[3/4] h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
               aria-label={`Open photo ${i + 1} of ${count}: ${p.alt}`}
             >
               <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
