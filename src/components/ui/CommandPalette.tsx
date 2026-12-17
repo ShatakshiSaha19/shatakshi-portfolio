@@ -46,11 +46,11 @@ function buildGroups(): { heading: string; items: Item[] }[] {
     {
       heading: "Sections",
       items: [
-        { value: "section-top", label: "Top / Hero", hint: "index", run: go("top") },
+        { value: "section-top", label: "Top", hint: "section", run: go("top") },
         ...sections.map((s) => ({
           value: `section-${s.id}`,
           label: s.label === "More" ? "More projects" : s.label,
-          hint: s.file,
+          hint: "section",
           keywords: [s.id, s.file],
           run: go(s.id),
         })),
@@ -219,7 +219,7 @@ export function CommandPalette() {
           </div>
           <Command.List data-lenis-prevent className="max-h-[min(420px,55vh)] overflow-y-auto overscroll-contain p-2">
             <Command.Empty className="px-3 py-10 text-center font-mono text-xs text-muted">
-              0 chunks retrieved for &ldquo;{query}&rdquo; — try &ldquo;rag&rdquo; or &ldquo;react&rdquo;.
+              No results for &ldquo;{query}&rdquo;. Try &ldquo;rag&rdquo; or &ldquo;react&rdquo;.
             </Command.Empty>
             {groups.map((g) => (
               <Command.Group key={g.heading} heading={g.heading}>
@@ -247,7 +247,7 @@ export function CommandPalette() {
                 <CornerDownLeft size={11} aria-hidden="true" /> open
               </span>
             </span>
-            <span className="hidden sm:inline">client-side index · 0 network calls</span>
+            <span className="hidden sm:inline">esc to close</span>
           </div>
         </Command>
       )}
