@@ -47,7 +47,7 @@ export default async function TripPage({ params }: Params) {
           </nav>
 
           <div className="border-t border-line pt-6">
-            <RetrievalLabel file={`trips/${trip.slug}.md`} similarity="0.99" />
+            <RetrievalLabel file="college trip" />
           </div>
           <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.03em]">{trip.title}</h1>
 
@@ -65,12 +65,12 @@ export default async function TripPage({ params }: Params) {
           <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-14">
             <dl className="col-span-12 grid grid-cols-2 border-t border-line font-mono text-sm md:col-span-4 md:grid-cols-1">
               {[
-                ["date", trip.date],
-                ["location", trip.location],
-                ["photos", String(trip.photos.length)],
+                ["Date", trip.date],
+                ["Location", trip.location],
+                ["Photos", String(trip.photos.length)],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line py-3 pr-4 md:pr-0">
-                  <dt className="text-muted">{k}:</dt>
+                  <dt className="text-muted">{k}</dt>
                   <dd className="text-right text-fg">{v}</dd>
                 </div>
               ))}

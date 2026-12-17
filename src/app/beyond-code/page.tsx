@@ -10,7 +10,7 @@ import { identity } from "@/data/portfolio";
 import { trips, tripsByDate } from "@/data/travels";
 import { resolveTrip } from "@/lib/travel-assets";
 
-const description = "Trips, people and places from my college years: the moments between the commits.";
+const description = "Trips and places from my college years, away from the screen.";
 
 export const metadata: Metadata = {
   title: "Beyond Code",
@@ -39,7 +39,7 @@ export default async function BeyondCodePage() {
         <div className="mx-auto max-w-[1400px]">
           <header className="grid grid-cols-12 gap-x-6 gap-y-6 border-t border-line pt-6 md:pt-8">
             <div className="col-span-12 flex items-start justify-between gap-4">
-              <RetrievalLabel file="life/travels.md" similarity="0.99" />
+              <RetrievalLabel file="beyond code" />
               <span className="font-mono text-[0.72rem] text-muted" aria-hidden="true">
                 [personal]
               </span>
@@ -81,9 +81,6 @@ export default async function BeyondCodePage() {
               </span>{" "}
               Back to work
             </Link>
-            <p className="font-mono text-[0.68rem] text-muted">
-              {trips.length} memories indexed · stored outside the professional corpus
-            </p>
           </footer>
         </div>
       </main>

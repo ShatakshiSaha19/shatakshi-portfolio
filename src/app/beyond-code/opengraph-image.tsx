@@ -40,7 +40,7 @@ export default function OpengraphImage() {
           />
         ))}
         <div style={{ display: "flex", fontSize: 22, color: "#8f8a81", fontFamily: "monospace" }}>
-          <span style={{ color: "#c6ff3d", marginRight: 12 }}>&gt;</span> retrieved: life/travels.md · similarity 0.99
+          <span style={{ color: "#c6ff3d", marginRight: 12 }}>&gt;</span> beyond code
         </div>
         <div style={{ display: "flex", fontSize: 150, lineHeight: 0.9, letterSpacing: -6, fontFamily: "serif" }}>
           Beyond&nbsp;<span style={{ fontStyle: "italic", color: "#8f8a81" }}>Code</span>

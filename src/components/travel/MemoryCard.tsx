@@ -37,7 +37,7 @@ export function MemoryCard({ href, slug, title, location, date, children }: Prop
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-[#ede8df] md:p-6">
         <div className="min-w-0">
-          <p className="font-mono text-[0.68rem] text-[#ede8df]/75">trips/{slug}.md</p>
+          <p className="font-mono text-[0.68rem] text-[#ede8df]/75">college trip</p>
           <h3 className="mt-2 truncate font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1]">{title}</h3>
           <p className="mt-2 text-sm text-[#ede8df]/80">
             {location} · {date}
