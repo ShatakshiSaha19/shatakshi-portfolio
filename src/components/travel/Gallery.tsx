@@ -8,7 +8,7 @@ import { TripVisual } from "./TripVisual";
 type Props = { photos: ResolvedPhoto[]; tripTitle: string; seed: string };
 
 /**
- * Photo grid + lightbox. The lightbox is a native modal <dialog>: it traps focus,
+ * Masonry photo grid (each photo keeps its own shape) + lightbox. The lightbox is a native modal <dialog>: it traps focus,
  * closes on Esc and returns focus to the thumbnail that opened it.
  * Arrow keys and horizontal swipes move between photos.
  */
@@ -43,14 +43,15 @@ export function Gallery({ photos, tripTitle, seed }: Props) {
 
   return (
     <>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${tripTitle} photos`}>
+      <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3" aria-label={`${tripTitle} photos`}>
         {photos.map((p, i) => (
-          <li key={p.src}>
+          <li key={p.src} className="mb-3 break-inside-avoid">
             <button
               type="button"
               onClick={() => openAt(i)}
               data-cursor="view"
-              className="group relative block aspect-[3/4] h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
+              className="group relative block w-full overflow-hidden rounded-xl border border-line bg-surface"
+              style={{ aspectRatio: p.width && p.height ? p.width / p.height : 3 / 4 }}
               aria-label={`Open photo ${i + 1} of ${count}: ${p.alt}`}
             >
               <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
@@ -59,7 +60,7 @@ export function Gallery({ photos, tripTitle, seed }: Props) {
                   alt={p.alt}
                   label={`${i + 1}.jpg`}
                   seed={`${seed}-${i}`}
-                  sizes={i === 0 && count > 2 ? "(min-width:1024px) 66vw, (min-width:640px) 100vw, 100vw" : "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"}
+                  sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                 />
               </span>
             </button>
