@@ -51,13 +51,13 @@ export default async function TripPage({ params }: Params) {
           </div>
           <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.03em]">{trip.title}</h1>
 
-          <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-[16/9] lg:aspect-[21/9]">
+          <div className="relative mt-10 aspect-[4/3] max-w-[960px] overflow-hidden rounded-2xl border border-line bg-surface">
             <TripVisual
               image={trip.coverImage}
               alt={`Cover photo: ${trip.title}, ${trip.location}`}
               label={trip.location}
               seed={trip.slug}
-              sizes="(min-width: 1440px) 1400px, 100vw"
+              sizes="(min-width: 1040px) 960px, 100vw"
               priority
             />
           </div>
