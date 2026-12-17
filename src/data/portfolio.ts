@@ -344,8 +344,10 @@ export const experience: TimelineItem[] = [
     place: "Kalyani, WB",
     period: "July 2026 – Present",
     start: "2026-07",
-    // add 1–2 lines on what you lead/organise, e.g. "Running weekly build sessions for 200+ members."
-    points: [],
+    points: [
+      "Co-organise Binary, the community's hackathon, with the rest of the core team.",
+      "Plan and run technical events and sessions for students throughout the year.",
+    ],
   },
   {
     id: "codsoft",
