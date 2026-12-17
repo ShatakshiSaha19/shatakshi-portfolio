@@ -80,15 +80,15 @@ export function Contact() {
               </button>
             </div>
             {/* mailto does nothing on machines without a default mail app, so offer web Gmail too */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
-              <a href={mailto} className="inline-flex items-center gap-2 hover:text-fg">
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 font-mono text-xs text-muted">
+              <a href={mailto} className="inline-flex min-h-11 items-center gap-2 hover:text-fg">
                 <Mail size={13} aria-hidden="true" /> open mail app
               </a>
-              <a href={gmail} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-fg">
+              <a href={gmail} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-fg">
                 <ArrowUpRight size={13} aria-hidden="true" /> compose in Gmail
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
-              <button type="button" onClick={copy} className="inline-flex items-center gap-2 hover:text-fg">
+              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 hover:text-fg">
                 <Copy size={13} aria-hidden="true" /> copy address
               </button>
             </div>
@@ -127,17 +127,17 @@ export function Contact() {
           </ul>
         </div>
 
-        <footer className="mt-28 flex flex-col gap-4 border-t border-line pt-6 font-mono text-[0.68rem] text-muted md:mt-40 md:flex-row md:items-center md:justify-between">
+        <footer className="mt-28 flex flex-col gap-1 border-t border-line pt-6 md:gap-4 font-mono text-[0.68rem] text-muted md:mt-40 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {identity.name}
           </p>
-          <Link href="/beyond-code" className="hover:text-fg">
+          <Link href="/beyond-code" className="inline-flex min-h-11 items-center self-start hover:text-fg md:self-auto">
             Off the clock → see where I&rsquo;ve been
           </Link>
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 self-start hover:text-fg md:self-auto"
+            className="inline-flex min-h-11 items-center gap-2 self-start hover:text-fg md:self-auto"
           >
             back to top <ArrowUp size={12} aria-hidden="true" />
           </button>
