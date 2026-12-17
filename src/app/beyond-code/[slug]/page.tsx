@@ -88,6 +88,7 @@ export default async function TripPage({ params }: Params) {
             <Gallery photos={trip.photos} tripTitle={trip.title} seed={trip.slug} />
           </section>
 
+          {trips.length > 1 && (
           <nav aria-label="More trips" className="mt-24 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
             {[
               ["previous trip", prev],
@@ -105,6 +106,7 @@ export default async function TripPage({ params }: Params) {
               );
             })}
           </nav>
+          )}
 
           <footer className="mt-16 border-t border-line pt-6">
             <Link href="/#projects" className="group inline-flex items-center gap-2 font-display text-3xl hover:text-accent-text md:text-4xl">
