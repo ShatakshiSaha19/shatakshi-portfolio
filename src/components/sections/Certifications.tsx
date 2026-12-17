@@ -16,7 +16,7 @@ export function Certifications({ certs }: { certs: (Certification & { hasImage: 
         <SectionHeader
           id="certs-title"
           index="06"
-          file="credentials.json"
+          file="certificates"
           similarity="0.90"
           title={
             <>

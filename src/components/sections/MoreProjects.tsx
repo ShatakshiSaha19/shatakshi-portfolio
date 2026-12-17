@@ -11,7 +11,7 @@ export function MoreProjects({ rows }: { rows: (MinorProject & { hasPreview: boo
         <SectionHeader
           id="more-title"
           index="03"
-          file="archive.md"
+          file="more projects"
           similarity="0.91"
           title={
             <>

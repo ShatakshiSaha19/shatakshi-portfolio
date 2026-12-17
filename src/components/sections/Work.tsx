@@ -16,7 +16,7 @@ export function Work({ projects }: Props) {
         <SectionHeader
           id="work-title"
           index="02"
-          file="projects.md"
+          file="projects"
           similarity="0.97"
           title={
             <>

@@ -16,7 +16,7 @@ export function Experience() {
         <SectionHeader
           id="experience-title"
           index="04"
-          file="timeline.md"
+          file="experience"
           similarity="0.94"
           title={
             <>

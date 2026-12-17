@@ -39,7 +39,7 @@ export function Contact() {
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="border-t border-line pt-6 md:pt-8">
-          <RetrievalLabel file="contact.md" similarity="1.00" />
+          <RetrievalLabel file="contact" similarity="1.00" />
         </div>
 
         <h2

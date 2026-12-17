@@ -9,7 +9,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
         <SectionHeader
           id="about-title"
           index="01"
-          file="about.md"
+          file="about"
           similarity="0.99"
           title={
             <>

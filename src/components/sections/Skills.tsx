@@ -72,7 +72,7 @@ export function Skills() {
         <SectionHeader
           id="skills-title"
           index="05"
-          file="skills.vec"
+          file="skills"
           similarity="0.93"
           title={
             <>
