@@ -22,7 +22,7 @@ export function SectionHeader({ index, file, similarity, title, aside, id }: Pro
       </div>
       <h2
         id={id}
-        className="col-span-12 font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.92] tracking-[-0.02em] text-balance md:col-span-9"
+        className="col-span-12 font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1] tracking-[-0.02em] text-balance md:col-span-9"
       >
         {title}
       </h2>
