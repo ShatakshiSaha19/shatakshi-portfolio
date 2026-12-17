@@ -12,7 +12,7 @@ function scatter(seed: number) {
   const r = s - Math.floor(s);
   const s2 = Math.sin(seed * 78.233) * 12543.123;
   const r2 = s2 - Math.floor(s2);
-  return { x: (r - 0.5) * 240, y: (r2 - 0.5) * 140, rot: (r - 0.5) * 12 };
+  return { x: (r - 0.5) * 900, y: (r2 - 0.5) * 520, rot: (r - 0.5) * 24 };
 }
 
 function Tag({
@@ -49,7 +49,7 @@ export function Skills() {
   const desktop = useMediaQuery("(min-width: 768px)");
   const reduce = useReducedMotion();
   const drift = desktop && !reduce;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 100%", "start 65%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 25%"] });
 
   let seed = 1;
   // asymmetric placement of the five clusters on a 12-col grid
