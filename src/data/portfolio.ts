@@ -86,7 +86,7 @@ export const identity = {
   tagline: "Full-stack & AI engineer · B.Tech CSE '27 · Kalyani Government Engineering College",
   email: "shatakshisaha41@gmail.com",
   resume: "/ShatakshiSaha_Resume_AI-ML.pdf",
-  siteUrl: "[SITE_URL]", // e.g. https://shatakshi.vercel.app — used for SEO / OG
+  siteUrl: "https://shatakshi-portfolio-ashy.vercel.app", // used for SEO / OG
   location: "West Bengal, India",
   socials: {
     github: "https://github.com/ShatakshiSaha19", // [GITHUB_URL] — pre-filled from username, verify
