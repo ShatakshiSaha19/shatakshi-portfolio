@@ -24,6 +24,8 @@ export type FeaturedProject = {
   liveNote?: string;
   repo: string | null; // null => private repo badge
   screenshots: { src: string; alt: string }[];
+  /** width / height of the screenshots, so the browser frame matches them */
+  shotAspect?: number;
   /** "documind" renders a coded mock chat UI until screenshots exist */
   mock?: "documind";
   /** ask the browser frame to show this URL */
@@ -178,28 +180,43 @@ export const featuredProjects: FeaturedProject[] = [
     id: "documind",
     index: "01",
     title: "DocuMind",
-    tagline: "Chat with your PDFs — a production-ready RAG assistant.",
+    tagline: "Chat with your PDFs — answers come only from your documents.",
     problem:
-      "Long PDFs bury the answer you need. Keyword search misses meaning, and generic chatbots make things up when they don't have the source.",
+      "Finding one answer in a long PDF means scrolling or keyword search, and general chatbots guess when they don't have the source. DocuMind answers from the uploaded documents, and says so when the answer isn't there.",
     built: [
-      "Upload PDFs and talk to them in real time, using semantic search over vector embeddings.",
-      "Secure document processing, smart retrieval and streaming AI responses.",
-      "Authentication and role-based access control with Clerk.",
+      "Sign-in with Clerk and role-based access: admins upload documents, everyone else goes straight to chat.",
+      "PDF ingestion: text is extracted, split into ~1,000-character chunks with overlap, embedded with Gemini (3,072 dimensions) and stored in Neon Postgres with pgvector. Re-uploading a file replaces its old version.",
+      "Chat with all documents or one selected PDF. Gemini works as an agent with two tools — semantic search over the top 8 chunks, or reading the whole document for summaries — and answers only from what it retrieves.",
+      "Streaming Markdown answers, batched embeddings with retries on rate limits, and automatic fallback across Gemini models when one is overloaded.",
     ],
     stack: [
-      "Next.js",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
       "Vercel AI SDK",
-      "AI Elements",
       "Google Gemini",
-      "Neon (Postgres + pgvector)",
+      "Neon Postgres + pgvector",
       "Drizzle ORM",
       "Clerk",
     ],
     live: "https://documind-sigma-pearl.vercel.app/",
     repo: null,
-    // Drop /public/projects/documind-1.png and documind-2.png and list them here
-    // to replace the coded mock UI, e.g. { src: "/projects/documind-1.png", alt: "…" }
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/documind-1.png",
+        alt: "DocuMind landing page: 'AI Powered RAG Chatbot' headline over a retro sunset with palm trees, with Sign In and Sign Up buttons",
+      },
+      {
+        src: "/projects/documind-2.png",
+        alt: "DocuMind upload page after uploading a resume PDF: 'Upload complete — created 3 searchable chunks', with a 'Chat with this PDF' button",
+      },
+      {
+        src: "/projects/documind-3.png",
+        alt: "DocuMind chat answering questions about the uploaded resume, listing the college name and technical skills",
+      },
+    ],
+    shotAspect: 1600 / 755,
     mock: "documind",
     frameUrl: "documind-sigma-pearl.vercel.app",
     similarity: "0.98",
