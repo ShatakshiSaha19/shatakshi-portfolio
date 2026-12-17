@@ -59,13 +59,13 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
             </div>
 
             {/* fact chips, laid out like document metadata */}
-            <dl className="mt-12 grid grid-cols-1 border-t border-line font-mono text-sm sm:grid-cols-2">
+            <dl className="mt-12 grid grid-cols-1 border-t border-line font-mono text-sm sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
               {about.facts.map((f) => (
                 <div
                   key={f.key}
-                  className="flex items-baseline justify-between gap-4 border-b border-line py-3.5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6"
+                  className="flex items-baseline justify-between gap-4 border-b border-line py-3.5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6 md:odd:pr-0 md:even:border-l-0 md:even:pl-0 xl:odd:pr-6 xl:even:border-l xl:even:pl-6"
                 >
-                  <dt className="text-muted">{f.key}</dt>
+                  <dt className="whitespace-nowrap text-muted">{f.key}</dt>
                   <dd className="text-right text-fg">{f.value}</dd>
                 </div>
               ))}
