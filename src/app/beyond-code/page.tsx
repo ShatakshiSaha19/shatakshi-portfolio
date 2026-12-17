@@ -20,15 +20,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `Beyond Code · ${identity.name}`, description },
 };
 
-// Bento rhythm, repeating every 5 cards (one column on mobile).
-const SPANS = [
-  "md:col-span-4 md:row-span-2",
-  "md:col-span-2 md:row-span-1",
-  "md:col-span-2 md:row-span-1",
-  "md:col-span-3 md:row-span-2",
-  "md:col-span-3 md:row-span-2",
-];
-
 export default async function BeyondCodePage() {
   const resolved = await Promise.all(trips.map((t) => resolveTrip(t)));
 
@@ -55,9 +46,9 @@ export default async function BeyondCodePage() {
             <TimelineStrip items={tripsByDate().map(({ slug, title, date }) => ({ slug, title, date }))} />
           </div>
 
-          <ul className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:auto-rows-[clamp(190px,21vw,300px)] md:grid-cols-6 md:gap-5">
+          <ul className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
             {resolved.map((t, i) => (
-              <li key={t.slug} id={`trip-${t.slug}`} data-anchor className={SPANS[i % SPANS.length]}>
+              <li key={t.slug} id={`trip-${t.slug}`} data-anchor className="md:aspect-[4/3]">
                 <Reveal index={i} className="h-full">
                   <MemoryCard href={`/beyond-code/${t.slug}`} slug={t.slug} title={t.title} location={t.location} date={t.date}>
                     <TripVisual
@@ -66,7 +57,7 @@ export default async function BeyondCodePage() {
                       label={t.location}
                       seed={t.slug}
                       priority={i === 0}
-                      sizes={i % 5 === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   </MemoryCard>
                 </Reveal>
