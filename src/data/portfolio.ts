@@ -366,7 +366,7 @@ export const experience: TimelineItem[] = [
     org: "GirlScript Summer of Code (GSSoC)",
     period: "Sept 2024",
     start: "2024-09",
-    points: ["Contributed to several open-source projects; learned Node.js along the way."],
+    points: ["Contributed to several open-source projects during GSSoC 2024."],
   },
 ];
 
