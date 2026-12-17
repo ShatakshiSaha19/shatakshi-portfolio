@@ -29,6 +29,8 @@ export type Trip = {
   date: string;
   /** 2–4 lines. */
   story: string;
+  /** Named places, shown on the trip card. */
+  places?: string[];
   cover: string;
   photos: TripPhoto[];
   /** Optional "YYYY-MM" used to order the timeline strip (falls back to array order). */
@@ -42,38 +44,39 @@ export const trips: Trip[] = [
     location: "Meghalaya, India",
     date: "July 2025",
     story:
-      "A college trip to Meghalaya in the middle of the monsoon. Waterfalls at full force, living root bridges, and clouds low enough to reach out and touch.",
+      "A college trip to Meghalaya in the middle of the monsoon. We climbed down to Phe Phe Falls, crossed the Double Decker Root Bridge, and spent most of the trip with clouds low enough to touch. My legs still remember all those steps.",
+    places: ["Phe Phe Falls", "Double Decker Root Bridge"],
     cover: "/travels/meghalaya-2025/cover.jpg",
     photos: [
       {
         src: "/travels/meghalaya-2025/1.jpg",
-        alt: "Shatakshi sitting on rocks by a pool, looking up at a tall waterfall in the mist",
-        caption: "Sitting by the falls",
+        alt: "Shatakshi sitting on rocks by a pool, looking up at Phe Phe Falls in the mist",
+        caption: "Phe Phe Falls. Worth every step down.",
       },
       {
         src: "/travels/meghalaya-2025/2.jpg",
-        alt: "Shatakshi standing on a living root bridge surrounded by dense green forest",
-        caption: "Walking across a living root bridge",
+        alt: "Shatakshi standing on the Double Decker Root Bridge surrounded by dense green forest",
+        caption: "The Double Decker Root Bridge, grown from living roots, not built",
       },
       {
         src: "/travels/meghalaya-2025/3.jpg",
         alt: "View from stone steps over forested mountains under dark monsoon clouds, with a can in hand",
-        caption: "A break on the way down",
+        caption: "A Red Bull break on the steps. Going down is easy; coming back up is not.",
       },
       {
         src: "/travels/meghalaya-2025/4.jpg",
         alt: "An outstretched hand against a valley half-hidden under low clouds",
-        caption: "Clouds rolling over the valley",
+        caption: "Close enough to touch the clouds",
       },
       {
         src: "/travels/meghalaya-2025/5.jpg",
-        alt: "A waterfall dropping off a green cliff under a cloudy sky",
-        caption: "The falls from the viewpoint",
+        alt: "Phe Phe Falls dropping off a green cliff under a cloudy sky",
+        caption: "Phe Phe Falls from the viewpoint",
       },
       {
         src: "/travels/meghalaya-2025/6.jpg",
         alt: "A hand next to a large cluster of pale blue hydrangea flowers",
-        caption: "Hydrangeas along the road",
+        caption: "Hydrangeas everywhere along the road",
       },
     ],
     sortDate: "2025-07",
@@ -85,6 +88,7 @@ export const trips: Trip[] = [
     date: "April 2026",
     story:
       "Our second college trip. We stood at Natu La at 14,140 ft, woke up to snow peaks outside the window in Lachung, walked through Yumthang Valley with wild primulas everywhere, and drove up to Zero Point, where the road ends in snow. A bowl of hot Maggi up there was the best thing I ate all week.",
+    places: ["Natu La", "Lachung", "Yumthang Valley", "Zero Point"],
     cover: "/travels/sikkim-2026/cover.jpg",
     photos: [
       {
