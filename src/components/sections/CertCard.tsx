@@ -80,7 +80,8 @@ export function CertCard({ c, hasImage, className = "" }: { c: Certification; ha
           type="button"
           onClick={() => dialog.current?.showModal()}
           data-cursor="view"
-          className="group relative block aspect-[1.414/1] w-full overflow-hidden rounded-xl border border-line text-left"
+          className="group relative block w-full overflow-hidden rounded-xl border border-line text-left"
+          style={{ aspectRatio: hasImage ? (c.imageAspect ?? 1.414) : 1.414 }}
           aria-label={`View certificate: ${c.title}`}
         >
           {hasImage ? (
@@ -113,17 +114,30 @@ export function CertCard({ c, hasImage, className = "" }: { c: Certification; ha
               <dt className="text-muted">credential_id</dt>
               <dd className="text-fg">{c.credentialId ?? (c.verifyUrl ? c.verifyUrl.split("/").pop() : "—")}</dd>
             </dl>
-            {c.verifyUrl && (
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-fg hover:text-bg"
-                aria-label={`Verify ${c.title} on ${c.issuer.split(" (")[0]} (opens in a new tab)`}
-              >
-                Verify <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {c.pdf && (
+                <a
+                  href={c.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:border-fg"
+                  aria-label={`Open the original ${c.title} certificate PDF (opens in a new tab)`}
+                >
+                  PDF <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              {c.verifyUrl && (
+                <a
+                  href={c.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-fg hover:text-bg"
+                  aria-label={`Verify ${c.title} on ${c.issuer.split(" (")[0]} (opens in a new tab)`}
+                >
+                  Verify <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </motion.article>
@@ -148,7 +162,10 @@ export function CertCard({ c, hasImage, className = "" }: { c: Certification; ha
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        <div className="relative aspect-[1.414/1] w-full bg-bg">
+        <div
+          className="relative max-h-[80vh] w-full bg-bg"
+          style={{ aspectRatio: hasImage ? (c.imageAspect ?? 1.414) : 1.414 }}
+        >
           {hasImage ? (
             <Image
               src={c.image}

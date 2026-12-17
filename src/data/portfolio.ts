@@ -70,6 +70,8 @@ export type Certification = {
   verifyUrl?: string;
   image: string;
   imageAlt: string;
+  pdf?: string; // original certificate file in /public
+  imageAspect?: number; // width / height of the image, so it isn't cropped
 };
 
 /* ───────────────────────── identity ───────────────────────── */
@@ -378,6 +380,8 @@ export const certifications: Certification[] = [
     date: "Aug 17, 2025",
     verifyUrl: "https://coursera.org/verify/SAFFPZR8U7G4",
     image: "/certs/coursera-supervised-ml.png",
+    pdf: "/certs/coursera-supervised-ml.pdf",
+    imageAspect: 1600 / 1236,
     imageAlt:
       "Coursera certificate for Supervised Machine Learning: Regression and Classification, awarded to Shatakshi Saha",
   },
@@ -388,6 +392,8 @@ export const certifications: Certification[] = [
     date: "Dec 23, 2025",
     credentialId: "PLAN-EC2A0C27B7E2",
     image: "/certs/ibm-skillsbuild-ai-agent.png",
+    pdf: "/certs/ibm-skillsbuild-ai-agent.pdf",
+    imageAspect: 1600 / 989,
     imageAlt:
       "IBM SkillsBuild certificate for Applied Artificial Intelligence: Learn, Build and Create an AI Agent, awarded to Shatakshi Saha",
   },
