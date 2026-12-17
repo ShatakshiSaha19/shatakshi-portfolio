@@ -11,7 +11,7 @@ const fade = {
 const GREEN = "#15803d";
 
 /**
- * Coded stand-in for InterviewIQ.AI screens (light UI, black + green accents),
+ * Coded stand-in for InterviewPilot screens (light UI, black + green accents),
  * shown only when /public/projects/interviewiq-*.png are missing.
  */
 export function InterviewIQMock({ step }: { step: number }) {
@@ -19,7 +19,7 @@ export function InterviewIQMock({ step }: { step: number }) {
     <div className="absolute inset-0 flex flex-col bg-[#fafaf9] text-[#0a0a0a]" aria-hidden="true">
       <div className="flex items-center justify-between border-b border-black/10 px-4 py-2 text-[0.58rem]">
         <span className="font-semibold">
-          InterviewIQ<span style={{ color: GREEN }}>.AI</span>
+          InterviewPilot
         </span>
         <span className="flex items-center gap-3 text-black/70">
           <span>History</span>

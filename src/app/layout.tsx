@@ -19,7 +19,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swa
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", preload: false });
 
 const description =
-  "Shatakshi Saha — full-stack & AI engineer. Final-year B.Tech CSE at Kalyani Government Engineering College. Builder of DocuMind (a RAG assistant) and InterviewIQ.AI.";
+  "Shatakshi Saha — full-stack & AI engineer. Final-year B.Tech CSE at Kalyani Government Engineering College. Builder of DocuMind (a RAG assistant) and InterviewPilot.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

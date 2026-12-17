@@ -222,9 +222,9 @@ export const featuredProjects: FeaturedProject[] = [
     similarity: "0.98",
   },
   {
-    id: "interviewiq",
+    id: "interviewpilot",
     index: "02",
-    title: "InterviewIQ.AI",
+    title: "InterviewPilot",
     tagline: "Practise interviews with AI — a smart interview platform.",
     problem:
       "Interview prep is either a static question bank or an expensive human mock. Neither adapts to how you actually answer.",
