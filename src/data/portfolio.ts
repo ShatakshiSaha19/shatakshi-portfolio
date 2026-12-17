@@ -352,7 +352,7 @@ export const experience: TimelineItem[] = [
   {
     id: "codsoft",
     kind: "experience",
-    title: "ML Trainee",
+    title: "Machine Learning Trainee",
     org: "CodSoft",
     period: "Oct 2024",
     start: "2024-10",
