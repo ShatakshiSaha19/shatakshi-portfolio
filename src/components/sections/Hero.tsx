@@ -11,7 +11,6 @@ import { StreamingText } from "../ui/StreamingText";
 
 type Phase = "idle" | "typing" | "thinking" | "answering" | "holding" | "clearing";
 
-const latency = (i: number) => 96 + ((i * 53) % 90);
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -154,13 +153,12 @@ export function Hero() {
               {phase === "thinking" && (
                 <span className="inline-flex items-center gap-2">
                   <span className="inline-block size-1.5 animate-pulse rounded-full bg-accent" />
-                  embedding query · searching 1,400 vectors…
+                  searching…
                 </span>
               )}
               {answerVisible && (
                 <span>
-                  <span className="text-accent-text">▸</span> retrieved {current.sources.length + 2} chunks from{" "}
-                  <span className="text-fg">{current.sources.join(", ")}</span> · {latency(qi)}ms
+                  <span className="text-accent-text">▸</span> answer
                 </span>
               )}
             </p>

@@ -101,17 +101,17 @@ export const identity = {
 export const heroQueries: { q: string; a: string; sources: string[] }[] = [
   {
     q: "who is shatakshi?",
-    a: "A final-year CSE student at KGEC who ships full-stack products and AI systems end to end — from vector schemas to the last pixel of the UI.",
+    a: "A final-year Computer Science student at KGEC who builds full-stack web apps and adds AI features to them.",
     sources: ["about.md", "timeline.md"],
   },
   {
     q: "show me her best work",
-    a: "DocuMind — a production RAG assistant that lets you chat with your PDFs. Gemini + pgvector, streaming answers, role-based auth.",
+    a: "DocuMind, a chatbot that answers questions from your PDFs, and InterviewPilot, an AI mock-interview platform.",
     sources: ["projects.md#documind"],
   },
   {
     q: "what can she build?",
-    a: "Next.js and React frontends, Node/Express APIs, Postgres and MongoDB data layers, and LLM features that actually retrieve the right context.",
+    a: "React and Next.js frontends, Node and Express APIs, PostgreSQL and MongoDB databases, and AI features built on LLMs and RAG.",
     sources: ["skills.vec", "projects.md"],
   },
   {
