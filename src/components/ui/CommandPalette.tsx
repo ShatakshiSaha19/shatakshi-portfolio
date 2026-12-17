@@ -103,14 +103,14 @@ function buildGroups(): { heading: string; items: Item[] }[] {
         {
           value: "personal-beyond-code",
           label: "Beyond Code: travels",
-          hint: "life/travels.md",
+          hint: "page",
           keywords: ["travel", "trips", "personal", "photos", "off the clock"],
           run: to("/beyond-code"),
         },
         ...trips.map((t) => ({
           value: `trip-${t.slug}`,
           label: `${t.title} · ${t.location}`,
-          hint: `trips/${t.slug}.md`,
+          hint: t.date,
           keywords: ["travel", "trip", t.date],
           run: to(`/beyond-code/${t.slug}`),
         })),
