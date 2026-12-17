@@ -286,7 +286,7 @@ export const minorProjects: MinorProject[] = [
     stack: ["React", "Tailwind CSS"],
     summary: "Led the frontend of my college fest's website.",
     details: [
-      "Led the frontend of the college fest website.",
+      "Built the frontend with React and Tailwind CSS as frontend lead.",
       "Deployed and maintained the production site on Vercel + Hostinger, including domain configuration.",
     ],
     links: [{ label: "Live", href: "https://zephyr26.com/" }],
@@ -309,7 +309,7 @@ export const minorProjects: MinorProject[] = [
     year: "2024",
     kind: "NLP · CodSoft",
     stack: ["Python", "Scikit-learn", "TF-IDF"],
-    summary: "Text classification that separates spam from ham.",
+    summary: "Classifies SMS messages as spam or not spam.",
     details: ["Naive Bayes classifier trained on 5,572 SMS messages, reaching 98.6% accuracy."],
     links: [{ label: "Repo", href: "https://github.com/ShatakshiSaha19/CODSOFT/blob/main/Spam_SMS_Detection.ipynb" }],
     preview: "/projects/spam.png",

@@ -122,9 +122,7 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
         <div className="grid grid-cols-12 gap-x-6 gap-y-4">
           <p className="col-span-12 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] text-muted lg:col-span-3">
             <span className="text-accent-text">{p.index}</span>
-            <span>featured</span>
-            <span aria-hidden="true">·</span>
-            <span>similarity {p.similarity}</span>
+            <span>featured project</span>
           </p>
           <div className={`col-span-12 lg:col-span-9 ${flip ? "md:text-right" : ""}`}>
             <h3
