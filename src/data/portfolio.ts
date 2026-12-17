@@ -310,7 +310,7 @@ export const minorProjects: MinorProject[] = [
     kind: "NLP · CodSoft",
     stack: ["Python", "Scikit-learn", "TF-IDF"],
     summary: "Text classification that separates spam from ham.",
-    details: ["Text classification with logistic regression."],
+    details: ["Naive Bayes classifier trained on 5,572 SMS messages, reaching 98.6% accuracy."],
     links: [{ label: "Repo", href: "https://github.com/ShatakshiSaha19/CODSOFT/blob/main/Spam_SMS_Detection.ipynb" }],
     preview: "/projects/spam.png",
   },
