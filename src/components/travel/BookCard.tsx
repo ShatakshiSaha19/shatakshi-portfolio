@@ -91,7 +91,7 @@ export function BookCard({ href, index, title, location, date, places, story, ph
                 ))}
               </ul>
             )}
-            <p className="mt-6 block text-pretty text-[0.95rem] leading-relaxed md:hidden lg:mt-[6%] lg:block" style={{ color: "#4a4538" }}>
+            <p className="mt-6 block text-pretty text-[0.95rem] leading-relaxed md:hidden xl:mt-[6%] xl:block" style={{ color: "#4a4538" }}>
               {story}
             </p>
             <div className="mt-auto pt-8">
