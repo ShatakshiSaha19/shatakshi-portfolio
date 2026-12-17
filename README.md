@@ -29,10 +29,8 @@ Missing images fall back to coded placeholders: a mock UI, a generated tile or a
 | File | Recommended size | Used for |
 |---|---|---|
 | `public/me.jpg` | 1200 × 1500 (4:5), < 300 KB | About photo |
-| `public/projects/interviewiq-1.png` | 1600 × 1000 (16:10) | InterviewIQ: landing page |
-| `public/projects/interviewiq-2.png` | 1600 × 1000 | InterviewIQ: interview screen. **Also add it to `screenshots` in `portfolio.ts`** |
-| `public/projects/interviewiq-3.png` | 1600 × 1000 | InterviewIQ: evaluation / history. **Add it to `screenshots`** |
-| `public/projects/documind-1.png`, `-2.png` | 1600 × 1000 | DocuMind. **Add them to `screenshots`** to replace the coded mock chat UI |
+| `public/projects/interviewpilot-1..4.png` | 1600 × 755 | InterviewPilot: landing, interview, analytics, pricing |
+| `public/projects/documind-1..3.png` | 1600 × 755 | DocuMind: landing, upload, chat |
 | `public/projects/automl.png` | 960 × 600 (16:10) | Hover preview, AutoML |
 | `public/projects/zephyr.png` | 960 × 600 | Hover preview, Zephyr'26 |
 | `public/projects/fraud.png` | 960 × 600 | Hover preview, Fraud detection |
