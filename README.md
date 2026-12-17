@@ -37,7 +37,7 @@ Missing images fall back to coded placeholders: a mock UI, a generated tile or a
 | `public/projects/spam.png` | 960 × 600 | Hover preview, Spam SMS |
 | `public/certs/coursera-supervised-ml.png` | 2000 × 1414 (A4 landscape) | Certificate modal |
 | `public/certs/ibm-skillsbuild-ai-agent.png` | 2000 × 1414 | Certificate modal |
-| `public/ShatakshiSaha_resume.pdf` | n/a | Your resume — replace the file (keep the name) to update it |
+| `public/ShatakshiSaha_Resume_AI-ML.pdf` | n/a | Your resume — replace the file (keep the name) to update it |
 
 Featured screenshots rotate as the story steps advance: step 1 shows image 1, step 2 shows image 2, and so on.
 
