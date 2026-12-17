@@ -116,7 +116,7 @@ export const heroQueries: { q: string; a: string; sources: string[] }[] = [
   },
   {
     q: "is she available?",
-    a: "Yes — open to internships and new-grad roles for 2027. The fastest route is email. Scroll to the end.",
+    a: "Yes — open to work. The fastest route is email. Scroll to the end.",
     sources: ["contact.md"],
   },
 ];
