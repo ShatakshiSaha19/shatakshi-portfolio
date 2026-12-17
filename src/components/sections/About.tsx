@@ -13,7 +13,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
           similarity="0.99"
           title={
             <>
-              Engineer first, <em className="text-muted">then everything else.</em>
+              I build web apps, <em className="text-muted">with AI where it helps.</em>
             </>
           }
         />

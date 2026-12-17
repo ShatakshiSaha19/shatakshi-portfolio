@@ -123,8 +123,8 @@ export const heroQueries: { q: string; a: string; sources: string[] }[] = [
 
 export const about = {
   bio: [
-    "I'm Shatakshi — I like the part of engineering where an idea has to survive contact with real users. Most of my work sits where full-stack web meets applied AI: retrieval pipelines, streaming interfaces, and the plumbing that makes them feel instant.",
-    "I care about systems that are honest about what they know. That's why my favourite thing I've built is a RAG assistant: it only answers from what it can retrieve.",
+    "I'm Shatakshi, a final-year Computer Science student at Kalyani Government Engineering College. I mostly build full-stack web apps with React and Next.js, and lately I've been adding AI features to them, like chatting with documents and mock interviews.",
+    "The project I'm proudest of is DocuMind, a chatbot that answers questions using only what's in your PDFs. I'm looking for internships and new-grad roles for 2027.",
   ],
   facts: [
     { key: "cgpa", value: "8.95" },
