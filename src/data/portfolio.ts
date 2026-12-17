@@ -299,7 +299,7 @@ export const minorProjects: MinorProject[] = [
     kind: "ML · CodSoft",
     stack: ["Python", "Scikit-learn", "Pandas"],
     summary: "Flagging fraudulent transactions in heavily imbalanced data.",
-    details: ["Anomaly detection and supervised learning to flag fraudulent transactions."],
+    details: ["EDA and preprocessing on 15,600+ transactions where only 0.4% are fraud, then a Logistic Regression classifier to flag them."],
     links: [{ label: "Repo", href: "https://github.com/ShatakshiSaha19/CODSOFT/blob/main/CreditCardFraudDetection.ipynb" }],
     preview: "/projects/fraud.png",
   },
