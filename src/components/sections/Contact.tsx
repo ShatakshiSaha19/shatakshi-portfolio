@@ -57,7 +57,7 @@ export function Contact() {
             <StreamingText
               as="p"
               className="mb-4 font-mono text-xs text-muted"
-              text="> shortest retrieval path: one email."
+              text="The quickest way to reach me is email."
               speed={26}
             />
             <div className="flex max-w-full items-center gap-4">
@@ -131,7 +131,6 @@ export function Contact() {
           <p>
             © {new Date().getFullYear()} {identity.name}
           </p>
-          <p>7 documents indexed · 0 hallucinations</p>
           <Link href="/beyond-code" className="hover:text-fg">
             Off the clock → see where I&rsquo;ve been
           </Link>
