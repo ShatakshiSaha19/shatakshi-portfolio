@@ -44,8 +44,8 @@ export const trips: Trip[] = [
     location: "Meghalaya, India",
     date: "July 2025",
     story:
-      "A college trip to Meghalaya in the middle of the monsoon. We climbed down to Phe Phe Falls, crossed the Double Decker Root Bridge, and spent most of the trip with clouds low enough to touch. My legs still remember all those steps.",
-    places: ["Phe Phe Falls", "Double Decker Root Bridge"],
+      "A college trip to Meghalaya in the middle of the monsoon. We started in Shillong, stopped at Elephant Falls, went on to Cherrapunji and climbed down to the Double Decker Root Bridge, walked around Mawlynnong, and ended at Phe Phe Falls. Clouds low enough to touch the whole way, and my legs still remember all those steps.",
+    places: ["Shillong", "Elephant Falls", "Cherrapunji", "Double Decker Root Bridge", "Mawlynnong", "Phe Phe Falls"],
     cover: "/travels/meghalaya-2025/cover.jpg",
     photos: [
       {
@@ -87,8 +87,8 @@ export const trips: Trip[] = [
     location: "Sikkim, India",
     date: "April 2026",
     story:
-      "Our second college trip. We stood at Natu La at 14,140 ft, woke up to snow peaks outside the window in Lachung, walked through Yumthang Valley with wild primulas everywhere, and drove up to Zero Point, where the road ends in snow. A bowl of hot Maggi up there was the best thing I ate all week.",
-    places: ["Natu La", "Lachung", "Yumthang Valley", "Zero Point"],
+      "Our second college trip. We started in Gangtok, stood at Natu La at 14,140 ft, woke up to snow peaks outside the window in Lachung, walked through Yumthang Valley with wild primulas everywhere, and drove up to Zero Point, where the road ends in snow. A bowl of hot Maggi up there was the best thing I ate all week.",
+    places: ["Gangtok", "Natu La", "Lachung", "Yumthang Valley", "Zero Point"],
     cover: "/travels/sikkim-2026/cover.jpg",
     photos: [
       {
