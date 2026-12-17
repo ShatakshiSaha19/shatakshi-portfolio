@@ -107,12 +107,12 @@ export function Hero() {
       {/* index metadata row */}
       <div className="mx-auto flex w-full max-w-[1400px] items-start justify-between gap-6 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
         <p>
-          <span className="text-accent-text">●</span> index: shatakshi-saha.kb
+          <span className="text-accent-text">●</span> Open to internships · 2027
         </p>
         <p className="hidden text-right sm:block">
-          7 documents · 1,400 vectors
+          Kalyani, West Bengal
           <br />
-          dim 768 · cosine
+          IST · UTC+5:30
         </p>
       </div>
 
