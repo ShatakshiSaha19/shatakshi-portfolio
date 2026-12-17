@@ -82,7 +82,7 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
       aria-label={`Open the ${p.title} live demo (opens in a new tab)`}
       className="group block rounded-xl"
     >
-      <BrowserFrame url={p.frameUrl} className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
+      <BrowserFrame url={p.frameUrl} aspect={shot ? p.shotAspect : undefined} className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
         {shot ? (
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div

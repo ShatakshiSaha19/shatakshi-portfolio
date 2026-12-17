@@ -6,10 +6,13 @@ export function BrowserFrame({
   url,
   children,
   className = "",
+  aspect,
 }: {
   url: string;
   children: ReactNode;
   className?: string;
+  /** width / height of the content area; defaults to 16:10 */
+  aspect?: number;
 }) {
   return (
     <div
@@ -27,7 +30,9 @@ export function BrowserFrame({
         </span>
         <span className="w-10" aria-hidden="true" />
       </div>
-      <div className="relative aspect-[16/10] overflow-hidden">{children}</div>
+      <div className="relative overflow-hidden" style={{ aspectRatio: aspect ?? 16 / 10 }}>
+        {children}
+      </div>
     </div>
   );
 }
