@@ -42,7 +42,7 @@ export default function OpengraphImage() {
         />
       ))}
       <div style={{ display: "flex", fontSize: 22, color: "#8f8a81", fontFamily: "monospace" }}>
-        <span style={{ color: "#c6ff3d", marginRight: 12 }}>&gt;</span> retrieved: about.md · similarity 0.99
+        <span style={{ color: "#c6ff3d", marginRight: 12 }}>●</span> Open to work
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 128, lineHeight: 0.95, letterSpacing: -5, fontFamily: "serif" }}>Shatakshi</div>
