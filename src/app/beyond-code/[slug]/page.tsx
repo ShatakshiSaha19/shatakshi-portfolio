@@ -42,8 +42,8 @@ export default async function TripPage({ params }: Params) {
       <Navbar />
       <main id="main" data-section="travels" className="px-5 pb-16 pt-28 md:px-10 md:pt-36">
         <article className="mx-auto max-w-[1400px]">
-          <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-muted">
-            <Link href="/beyond-code" className="hover:text-fg">
+          <nav aria-label="Breadcrumb" className="mb-5 font-mono text-xs text-muted">
+            <Link href="/beyond-code" className="inline-flex min-h-11 items-center hover:text-fg">
               ← All trips
             </Link>
           </nav>
@@ -68,7 +68,7 @@ export default async function TripPage({ params }: Params) {
           </div>
 
           <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-14">
-            <dl className="col-span-12 grid grid-cols-2 border-t border-line font-mono text-sm md:col-span-4 md:grid-cols-1">
+            <dl className="col-span-12 grid grid-cols-1 border-t border-line font-mono text-sm sm:grid-cols-2 md:col-span-4 md:grid-cols-1">
               {[
                 ["Date", trip.date],
                 ["Location", trip.location],
