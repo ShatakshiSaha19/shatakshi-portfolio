@@ -44,7 +44,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
               )}
             </div>
             <figcaption className="mt-3 flex justify-between font-mono text-[0.65rem] text-muted">
-              <span>fig. 01 — {identity.firstName.toLowerCase()}</span>
+              <span>{identity.name}</span>
               <span>{identity.location}</span>
             </figcaption>
           </figure>
@@ -65,7 +65,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
                   key={f.key}
                   className="flex items-baseline justify-between gap-4 border-b border-line py-3.5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6"
                 >
-                  <dt className="text-muted">{f.key}:</dt>
+                  <dt className="text-muted">{f.key}</dt>
                   <dd className="text-right text-fg">{f.value}</dd>
                 </div>
               ))}

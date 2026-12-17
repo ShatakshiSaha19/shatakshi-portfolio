@@ -129,10 +129,10 @@ export const about = {
     "The project I'm proudest of is DocuMind, a chatbot that answers questions using only what's in your PDFs. I'm open to work.",
   ],
   facts: [
-    { key: "cgpa", value: "8.95" },
-    { key: "based_in", value: "West Bengal, India" },
-    { key: "grad", value: "June 2027" },
-    { key: "focus", value: "full-stack · RAG · ML" },
+    { key: "CGPA", value: "8.95 / 10" },
+    { key: "Based in", value: "West Bengal, India" },
+    { key: "Graduating", value: "June 2027" },
+    { key: "Focus", value: "Full-stack · AI · ML" },
   ],
 };
 
