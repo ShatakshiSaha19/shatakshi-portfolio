@@ -168,7 +168,7 @@ export function Navbar() {
                 >
                   <span className="font-display text-3xl">{s.label}</span>
                   <span className="font-mono text-[0.65rem] text-muted">
-                    0{i + 1} · {s.file}
+                    0{i + 1}
                   </span>
                 </Link>
               </li>
