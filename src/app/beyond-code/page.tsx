@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/sections/Navbar";
-import { MemoryCard } from "@/components/travel/MemoryCard";
-import { Reveal } from "@/components/travel/Reveal";
+import { BookCard } from "@/components/travel/BookCard";
 import { TimelineStrip } from "@/components/travel/TimelineStrip";
 import { TripVisual } from "@/components/travel/TripVisual";
 import { RetrievalLabel } from "@/components/ui/RetrievalLabel";
@@ -46,21 +45,29 @@ export default async function BeyondCodePage() {
             <TimelineStrip items={tripsByDate().map(({ slug, title, date }) => ({ slug, title, date }))} />
           </div>
 
-          <ul className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
+          <ul className="mx-auto mt-12 flex max-w-[1180px] flex-col gap-16 md:mt-20 md:gap-28">
             {resolved.map((t, i) => (
-              <li key={t.slug} id={`trip-${t.slug}`} data-anchor className="md:aspect-[4/3]">
-                <Reveal index={i} className="h-full">
-                  <MemoryCard href={`/beyond-code/${t.slug}`} slug={t.slug} title={t.title} location={t.location} date={t.date}>
-                    <TripVisual
-                      image={t.coverImage}
-                      alt={`Cover photo: ${t.title}, ${t.location}`}
-                      label={t.location}
-                      seed={t.slug}
-                      priority={i === 0}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                    />
-                  </MemoryCard>
-                </Reveal>
+              <li key={t.slug} id={`trip-${t.slug}`} data-anchor>
+                <BookCard
+                  href={`/beyond-code/${t.slug}`}
+                  index={i}
+                  title={t.title}
+                  location={t.location}
+                  date={t.date}
+                  places={t.places ?? []}
+                  story={t.story}
+                  photoCount={trips[i].photos.length}
+                  coverAspect={t.coverImage.width && t.coverImage.height ? t.coverImage.width / t.coverImage.height : 4 / 3}
+                >
+                  <TripVisual
+                    image={t.coverImage}
+                    alt={`Cover photo: ${t.title}, ${t.location}`}
+                    label={t.location}
+                    seed={t.slug}
+                    priority={i === 0}
+                    sizes="(min-width: 768px) 480px, 90vw"
+                  />
+                </BookCard>
               </li>
             ))}
           </ul>
