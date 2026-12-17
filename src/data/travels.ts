@@ -87,7 +87,7 @@ export const trips: Trip[] = [
     location: "Sikkim, India",
     date: "April 2026",
     story:
-      "Our second college trip. We started in Gangtok, stood at Natu La at 14,140 ft, woke up to snow peaks outside the window in Lachung, walked through Yumthang Valley with wild primulas everywhere, and drove up to Zero Point, where the road ends in snow. A bowl of hot Maggi up there was the best thing I ate all week.",
+      "Our second college trip. We started in Gangtok with a visit to Gonjang Monastery, stood at Natu La at 14,140 ft, woke up to snow peaks outside the window in Lachung, walked through Yumthang Valley with wild primulas everywhere, and drove up to Zero Point, where the road ends in snow. A bowl of hot Maggi up there was the best thing I ate all week.",
     places: ["Gangtok", "Natu La", "Lachung", "Yumthang Valley", "Zero Point"],
     cover: "/travels/sikkim-2026/cover.jpg",
     photos: [
@@ -98,13 +98,13 @@ export const trips: Trip[] = [
       },
       {
         src: "/travels/sikkim-2026/2.jpg",
-        alt: "A red and gold Buddhist gateway over a wet hill road, with clouds over the valley behind",
-        caption: "A monastery gate on a rainy morning",
+        alt: "The red and gold gateway of Gonjang Monastery in Gangtok over a wet hill road, with clouds over the valley behind",
+        caption: "The gate to Gonjang Monastery, Gangtok, on a rainy morning",
       },
       {
         src: "/travels/sikkim-2026/3.jpg",
-        alt: "Inside a monastery prayer hall: a golden statue, silk banners, a chandelier and a large drum",
-        caption: "Inside the prayer hall, quiet and full of colour",
+        alt: "Inside the prayer hall of Gonjang Monastery: a golden statue, silk banners, a chandelier and a large drum",
+        caption: "Inside Gonjang Monastery, quiet and full of colour",
       },
       {
         src: "/travels/sikkim-2026/4.jpg",
