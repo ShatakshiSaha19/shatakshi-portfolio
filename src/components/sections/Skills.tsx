@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { skillGroups } from "@/data/portfolio";
 import { useMediaQuery, useReducedMotion } from "@/hooks/useMedia";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -20,13 +20,19 @@ function Tag({
   seed,
   progress,
   drift,
+  compact,
 }: {
   label: string;
   seed: number;
   progress: MotionValue<number>;
   drift: boolean;
+  /** phones: a tighter scatter, so tags stay near the screen */
+  compact: boolean;
 }) {
-  const { x, y, rot } = scatter(seed);
+  const s = scatter(seed);
+  const x = s.x * (compact ? 0.38 : 1);
+  const y = s.y * (compact ? 0.5 : 1);
+  const rot = s.rot * (compact ? 1.6 : 1);
   const tx = useTransform(progress, [0, 1], [drift ? x : 0, 0]);
   const ty = useTransform(progress, [0, 1], [drift ? y : 0, 0]);
   const tr = useTransform(progress, [0, 1], [drift ? rot : 0, 0]);
@@ -40,18 +46,44 @@ function Tag({
   );
 }
 
+/** One cluster. On phones the groups stack, so each one gathers on its own scroll progress. */
+function Group({
+  id,
+  className,
+  shared,
+  compact,
+  children,
+}: {
+  id: string;
+  className: string;
+  shared: MotionValue<number>;
+  compact: boolean;
+  children: (progress: MotionValue<number>) => ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 100%", "start 50%"] });
+  return (
+    <div ref={ref} id={id} data-anchor className={className}>
+      {children(compact ? scrollYProgress : shared)}
+    </div>
+  );
+}
+
 /**
  * Skills as a vector cluster: tags start scattered through the space and gather into
- * their groups as the section scrolls into place. Mobile / reduced motion: clean grouped layout.
+ * their groups as they scroll into place. Reduced motion: clean grouped layout.
  */
 export function Skills() {
   const ref = useRef<HTMLDivElement>(null);
   const desktop = useMediaQuery("(min-width: 768px)");
   const reduce = useReducedMotion();
-  const drift = desktop && !reduce;
+  // false on the server: it sends the tidy layout, the browser scatters it
+  const inBrowser = useMediaQuery("all");
+  const drift = inBrowser && !reduce;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 25%"] });
 
-  let seed = 1;
+  // each group's first seed, so every tag keeps its own fixed scatter
+  const firstSeed = skillGroups.map((_, i) => 1 + skillGroups.slice(0, i).reduce((n, g) => n + g.skills.length, 0));
   // asymmetric placement of the five clusters on a 12-col grid
   const spans = [
     "md:col-span-5",
@@ -83,7 +115,15 @@ export function Skills() {
 
         <div ref={ref} className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-24 md:gap-y-20">
           {skillGroups.map((g, gi) => (
-            <div key={g.id} id={`skills-${g.id}`} data-anchor className={`col-span-12 ${spans[gi % spans.length]}`}>
+            <Group
+              key={g.id}
+              id={`skills-${g.id}`}
+              className={`col-span-12 ${spans[gi % spans.length]}`}
+              shared={scrollYProgress}
+              compact={!desktop}
+            >
+              {(progress) => (
+              <>
               <h3 className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
                 <span className="font-display text-3xl md:text-4xl">{g.label}</span>
                 <span className="font-mono text-[0.65rem] text-muted">
@@ -91,11 +131,13 @@ export function Skills() {
                 </span>
               </h3>
               <ul className="flex flex-wrap gap-2">
-                {g.skills.map((s) => (
-                  <Tag key={s} label={s} seed={seed++} progress={scrollYProgress} drift={drift} />
+                {g.skills.map((s, si) => (
+                  <Tag key={s} label={s} seed={firstSeed[gi] + si} progress={progress} drift={drift} compact={!desktop} />
                 ))}
               </ul>
-            </div>
+              </>
+              )}
+            </Group>
           ))}
         </div>
       </div>
