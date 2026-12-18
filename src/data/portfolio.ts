@@ -284,7 +284,7 @@ export const minorProjects: MinorProject[] = [
     year: "2026",
     kind: "frontend lead",
     stack: ["React", "Tailwind CSS"],
-    summary: "Led the frontend of my college fest's website.",
+    summary: "Led the frontend of my college's official hostels website.",
     details: [
       "Built the frontend with React and Tailwind CSS as frontend lead.",
       "Deployed and maintained the production site on Vercel + Hostinger, including domain configuration.",
