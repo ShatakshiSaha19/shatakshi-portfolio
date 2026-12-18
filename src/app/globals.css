@@ -226,6 +226,24 @@ html.has-cursor textarea {
   to { opacity: 1; transform: none; }
 }
 
+/* project showcase below lg: the screenshot sticks to the top while the story scrolls under it */
+@media (max-width: 1023px) and (min-height: 600px) {
+  .showcase-pin {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin-inline: -20px;
+    padding: 16px 20px 12px;
+    background: linear-gradient(transparent, var(--bg) 4px calc(100% - 14px), transparent);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 600px) {
+  .showcase-pin {
+    margin-inline: -40px;
+    padding-inline: 40px;
+  }
+}
+
 /* travel: trip journals (BookCard) */
 .book {
   display: block;
@@ -239,9 +257,44 @@ html.has-cursor textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
-  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.75);
-  overflow: hidden;
+  border-radius: 4px 14px 14px 4px;
+  perspective: 1600px;
+  /* the edges of the pages underneath, then the drop shadow */
+  box-shadow:
+    2px 2px 0 #ddd3bb,
+    4px 4px 0 #c9bd9f,
+    0 30px 70px -30px rgb(0 0 0 / 0.75);
+}
+.book-cloth {
+  background-image:
+    linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0) 7%, rgb(255 255 255 / 0.06) 8%, rgb(0 0 0 / 0) 10%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px);
+}
+/* phones: the front cover, hinged on the left edge */
+.book-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.7s cubic-bezier(0.65, 0.05, 0.2, 1) 0.35s;
+  pointer-events: none;
+}
+.book[data-open="true"] .book-flap {
+  transform: rotateY(-180deg);
+}
+.book-flap-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 14px 14px 4px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.book-flap-face--inside {
+  transform: rotateY(180deg);
+  border-radius: 14px 4px 4px 14px;
+  background: #e6dcc4;
+  box-shadow: inset -14px 0 18px -12px rgb(60 45 20 / 0.55);
 }
 .book-leaf {
   position: relative;
@@ -257,8 +310,14 @@ html.has-cursor textarea {
 .book-leaf {
   order: -1;
 }
+/* phones: both blocks are one page, shaded along the spine */
 .book-page--right {
-  box-shadow: inset 0 18px 24px -22px rgb(60 45 20 / 0.5);
+  border-radius: 0 0 14px 4px;
+  box-shadow: inset 18px 0 24px -20px rgb(60 45 20 / 0.55);
+}
+.book-page--left {
+  border-radius: 4px 14px 0 0;
+  box-shadow: inset 18px 0 24px -20px rgb(60 45 20 / 0.55);
 }
 .book-face--cover {
   display: none;
@@ -328,15 +387,13 @@ html.has-cursor textarea {
     display: block;
     transform: rotateY(180deg);
     border-radius: 4px 14px 14px 4px;
-    background-image:
-      linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0) 7%, rgb(255 255 255 / 0.06) 8%, rgb(0 0 0 / 0) 10%),
-      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px);
     box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.8);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-spread,
-  .book-leaf {
+  .book-leaf,
+  .book-flap {
     transition: none !important;
   }
 }

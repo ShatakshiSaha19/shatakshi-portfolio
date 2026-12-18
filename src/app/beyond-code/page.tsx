@@ -25,7 +25,7 @@ export default async function BeyondCodePage() {
   return (
     <>
       <Navbar />
-      <main id="main" data-section="travels" className="px-5 pb-16 pt-32 md:px-10 md:pt-40">
+      <main id="main" data-section="travels" className="overflow-x-clip px-5 pb-16 pt-32 md:px-10 md:pt-40">
         <div className="mx-auto max-w-[1400px]">
           <header className="grid grid-cols-12 gap-x-6 gap-y-6 border-t border-line pt-6 md:pt-8">
             <div className="col-span-12 flex items-start justify-between gap-4">

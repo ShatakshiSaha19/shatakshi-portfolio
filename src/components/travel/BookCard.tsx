@@ -31,7 +31,7 @@ const GREEN = "#5f7a3a";
 /**
  * A trip as a travel journal. On wide screens the closed book opens when it scrolls into view:
  * the cover swings over on its spine to show the cover photo taped in on the left page and the
- * trip details on the right. On small screens the two pages simply stack.
+ * trip details on the right. On phones it is one tall page, and the cover swings off to the left.
  */
 export function BookCard({ href, index, title, location, date, places, story, photoCount, coverAspect, children }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -54,11 +54,24 @@ export function BookCard({ href, index, title, location, date, places, story, ph
           io.disconnect();
         }
       },
-      { threshold: 0.45 },
+      // opens once the book's top edge is past the middle of the screen, whatever its height
+      { rootMargin: "0px 0px -45% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  const coverArt = (
+    <>
+      <div className="absolute inset-[6%] rounded-[3px] border" style={{ borderColor: `${theme.foil}66` }} />
+      <div className="relative flex h-full flex-col items-center justify-center px-[12%] text-center">
+        <p className="font-mono text-[0.66rem] tracking-[0.3em] opacity-80">COLLEGE TRIP · NO. {no}</p>
+        <Fern className="my-[7%] w-[22%] -rotate-[8deg]" color={theme.foil} />
+        <p className="font-display text-[clamp(2.4rem,4.6vw,4.4rem)] leading-none">{title}</p>
+        <p className="mt-4 font-mono text-xs tracking-[0.25em] opacity-80">{year}</p>
+      </div>
+    </>
+  );
 
   return (
     <Link
@@ -73,7 +86,7 @@ export function BookCard({ href, index, title, location, date, places, story, ph
         {/* right page: details */}
         <div className="book-page book-page--right" style={{ color: INK }}>
           <Fern className="pointer-events-none absolute -right-2 -top-3 w-[24%] rotate-[18deg]" color={GREEN} />
-          <div className="relative flex h-full flex-col p-6 md:p-[7%]">
+          <div className="relative flex h-full flex-col px-6 pb-5 pt-5 md:p-[7%]">
             <p className="font-mono text-[0.68rem] tracking-wide" style={{ color: "#6d6656" }}>
               college trip · no. {no}
             </p>
@@ -82,7 +95,7 @@ export function BookCard({ href, index, title, location, date, places, story, ph
               {location} · {date}
             </p>
             {places.length > 0 && (
-              <ul className="mt-6 space-y-2 md:mt-[7%]" aria-label="Places">
+              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 md:mt-[7%] md:block md:space-y-2" aria-label="Places">
                 {places.map((p) => (
                   <li key={p} className="flex items-center gap-2.5 font-display text-[clamp(1.15rem,1.7vw,1.6rem)] italic leading-tight">
                     <Leaf className="h-4 w-3 shrink-0 rotate-[35deg]" color={GREEN} />
@@ -91,10 +104,10 @@ export function BookCard({ href, index, title, location, date, places, story, ph
                 ))}
               </ul>
             )}
-            <p className="mt-6 block text-pretty text-[0.95rem] leading-relaxed md:hidden xl:mt-[6%] xl:block" style={{ color: "#4a4538" }}>
+            <p className="hidden text-pretty text-[0.95rem] leading-relaxed xl:mt-[6%] xl:block" style={{ color: "#4a4538" }}>
               {story}
             </p>
-            <div className="mt-auto pt-8">
+            <div className="mt-auto pt-4 md:pt-8">
               <Ridge className="mb-3 h-8 w-full opacity-60" color={GREEN} />
               <p className="flex items-center justify-between font-mono text-[0.72rem]" style={{ color: "#5c5648" }}>
                 <span>{photoCount} photos</span>
@@ -114,7 +127,7 @@ export function BookCard({ href, index, title, location, date, places, story, ph
           <div className="book-face book-face--inside book-page book-page--left">
             <Flower className="pointer-events-none absolute left-[7%] hidden md:block top-[6%] w-[9%] -rotate-12" color={theme.flower} />
             <Flower className="pointer-events-none absolute left-[15%] hidden md:block top-[12%] w-[5%] rotate-12" color={theme.flower} />
-            <div className="relative flex h-full items-center justify-center p-8 md:p-[9%]">
+            <div className="relative flex h-full items-center justify-center px-8 pb-5 pt-8 md:p-[9%]">
               <figure className="polaroid relative w-full max-w-[30rem] -rotate-2 transition-transform duration-500 group-hover:-rotate-1">
                 <span aria-hidden="true" className="tape -left-4 -top-2 -rotate-[28deg]" />
                 <span aria-hidden="true" className="tape -right-4 -top-2 rotate-[24deg]" />
@@ -129,15 +142,17 @@ export function BookCard({ href, index, title, location, date, places, story, ph
             </div>
           </div>
 
-          <div className="book-face book-face--cover" style={{ backgroundColor: theme.cloth, color: theme.foil }} aria-hidden="true">
-            <div className="absolute inset-[6%] rounded-[3px] border" style={{ borderColor: `${theme.foil}66` }} />
-            <div className="relative flex h-full flex-col items-center justify-center px-[12%] text-center">
-              <p className="font-mono text-[0.66rem] tracking-[0.3em] opacity-80">COLLEGE TRIP · NO. {no}</p>
-              <Fern className="my-[7%] w-[22%] -rotate-[8deg]" color={theme.foil} />
-              <p className="font-display text-[clamp(2.4rem,4.6vw,4.4rem)] leading-none">{title}</p>
-              <p className="mt-4 font-mono text-xs tracking-[0.25em] opacity-80">{year}</p>
-            </div>
+          <div className="book-face book-face--cover book-cloth" style={{ backgroundColor: theme.cloth, color: theme.foil }} aria-hidden="true">
+            {coverArt}
           </div>
+        </div>
+
+        {/* phones: a single-page journal whose cover swings open to the left */}
+        <div className="book-flap md:hidden" aria-hidden="true">
+          <div className="book-flap-face book-cloth" style={{ backgroundColor: theme.cloth, color: theme.foil }}>
+            {coverArt}
+          </div>
+          <div className="book-flap-face book-flap-face--inside" />
         </div>
       </div>
     </Link>
