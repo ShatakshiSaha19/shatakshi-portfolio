@@ -28,6 +28,7 @@ type Props = {
 /**
  * Near-full-screen showcase: the product visual is pinned (CSS sticky) while the story
  * scrolls past it. GSAP ScrollTrigger tracks which step is active and fills the progress rail.
+ * On phones the visual sticks to the top of the screen and the story scrolls under it.
  */
 export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
   const desktop = useIsDesktop();
@@ -38,7 +39,7 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
   const near = useNearViewport(stepsRef);
 
   useEffect(() => {
-    if (!desktop || !near || !stepsRef.current) return;
+    if (!near || !stepsRef.current) return;
     let ctx: { revert: () => void } | undefined;
     let cancelled = false;
     loadGsap().then(({ gsap, ScrollTrigger }) => {
@@ -67,11 +68,9 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
       cancelled = true;
       ctx?.revert();
     };
-  }, [desktop, near]);
+  }, [near]);
 
-  // on mobile there is no pinning: show the richest state of the product
-  const visualStep = desktop ? step : 2;
-  const shot = shots.length ? shots[Math.min(visualStep, shots.length - 1)] : null;
+  const shot = shots.length ? shots[Math.min(step, shots.length - 1)] : null;
 
   const visual = (
     <a
@@ -103,9 +102,9 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
             </motion.div>
           </AnimatePresence>
         ) : p.mock === "documind" ? (
-          <DocuMindMock step={visualStep} />
+          <DocuMindMock step={step} />
         ) : (
-          <InterviewIQMock step={visualStep} />
+          <InterviewIQMock step={step} />
         )}
       </BrowserFrame>
     </a>
@@ -135,12 +134,12 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10 md:mt-16 lg:gap-x-12">
+        <div className="mt-6 block grid-cols-12 gap-x-6 md:mt-12 lg:mt-16 lg:grid lg:gap-x-12">
           {/* pinned visual */}
-          <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+          <div className={`showcase-pin col-span-12 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
             <div className="lg:sticky lg:top-[16vh]">
               {visual}
-              <div className="mt-4 hidden items-center gap-4 lg:flex" aria-hidden="true">
+              <div className="mt-3 flex items-center gap-4 lg:mt-4" aria-hidden="true">
                 <span className="relative h-px flex-1 overflow-hidden bg-line">
                   <span ref={railRef} className="absolute inset-0 origin-left scale-x-0 bg-accent" />
                 </span>
