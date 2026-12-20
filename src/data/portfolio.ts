@@ -324,7 +324,7 @@ export const minorProjects: MinorProject[] = [
     details: [
       "Upload a CSV or pick a sample dataset. The app detects whether it's a classification or regression problem, then fills missing values, scales and encodes inside scikit-learn pipelines fitted only on training data.",
       "Trains 5 models and ranks them with k-fold cross-validation, then checks the winner against a simple baseline, flags overfitting and shows which features matter most.",
-      "Predicts a single row or a whole CSV, and exports the trained model. Covered by 10 automated tests and deployed on Streamlit Cloud.",
+      "Predicts a single row or a whole CSV, and exports the trained model. Covered by 13 automated tests and deployed on Streamlit Cloud.",
     ],
     links: [
       { label: "Live", href: "https://automl-data-explorer-n4cyw2hmtjcgkzho6xalgs.streamlit.app/" },
