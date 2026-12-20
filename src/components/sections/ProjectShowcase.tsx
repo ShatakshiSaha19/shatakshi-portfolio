@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -83,24 +83,26 @@ export function ProjectShowcase({ project: p, shots, flip = false }: Props) {
     >
       <BrowserFrame url={p.frameUrl} aspect={shot ? p.shotAspect : undefined} className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
         {shot ? (
-          <AnimatePresence mode="popLayout" initial={false}>
+          // every shot stays mounted and loads before its step, so a step never shows an empty frame
+          shots.map((s) => (
             <motion.div
-              key={shot.src}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              key={s.src}
+              initial={false}
+              animate={{ opacity: s === shot ? 1 : 0 }}
               transition={{ duration: 0.5 }}
+              aria-hidden={s !== shot}
               className="absolute inset-0"
             >
               <Image
-                src={shot.src}
-                alt={shot.alt}
+                src={s.src}
+                alt={s.alt}
                 fill
+                loading={near ? "eager" : "lazy"}
                 sizes="(min-width: 1024px) 56vw, 100vw"
                 className="object-cover object-top"
               />
             </motion.div>
-          </AnimatePresence>
+          ))
         ) : p.mock === "documind" ? (
           <DocuMindMock step={step} />
         ) : (
