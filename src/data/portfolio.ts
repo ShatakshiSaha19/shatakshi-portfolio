@@ -319,17 +319,18 @@ export const minorProjects: MinorProject[] = [
     title: "AutoML Data Explorer",
     year: "2025",
     kind: "ML · web app",
-    stack: ["Python", "Streamlit", "Pandas", "Scikit-learn"],
-    summary: "No-code AutoML: drop in a CSV, get a trained model.",
+    stack: ["Python", "Streamlit", "Scikit-learn", "Pandas", "Plotly", "pytest"],
+    summary: "No-code AutoML: drop in a CSV, get a trained model and predictions.",
     details: [
-      "Upload a CSV, then get automatic cleaning, EDA and preprocessing (imputation, scaling).",
-      "Interactive dashboard that trains and compares Logistic Regression, Decision Tree and Random Forest, with real-time predictions and exportable outputs. Deployed on Streamlit Cloud.",
+      "Upload a CSV or pick a sample dataset. The app detects whether it's a classification or regression problem, then fills missing values, scales and encodes inside scikit-learn pipelines fitted only on training data.",
+      "Trains 5 models and ranks them with k-fold cross-validation, then checks the winner against a simple baseline, flags overfitting and shows which features matter most.",
+      "Predicts a single row or a whole CSV, and exports the trained model. Covered by 10 automated tests and deployed on Streamlit Cloud.",
     ],
     links: [
       { label: "Live", href: "https://automl-data-explorer-n4cyw2hmtjcgkzho6xalgs.streamlit.app/" },
       { label: "Repo", href: "https://github.com/ShatakshiSaha19/automl-data-explorer" },
     ],
-    preview: "/projects/automl.png",
+    preview: "/projects/automl-results.png",
   },
 ];
 
